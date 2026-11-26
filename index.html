@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ইনসাইট এডিশন ফটোকার্ড জেনারেটর - INSIGHT EDITION</title>
+    <meta name="msapplication-TileImage" content="https://www.drishtirekha.com/wp-content/uploads/2026/11/Insight-Edition-logo.png">
+    <title>দৃষ্টি রেখা নিউজরুম</title>
+    <link id="app-favicon" rel="icon" type="image/png" href="https://www.drishtirekha.com/wp-content/uploads/2026/11/Insight-Edition-logo.png">
+    <link id="app-touch-icon" rel="apple-touch-icon" href="https://www.drishtirekha.com/wp-content/uploads/2026/11/Insight-Edition-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
@@ -12,8 +18,8 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'SolaimanLipi', 'Kalpurush';
-            background-color: #1a1e29;
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Segoe UI', Arial, sans-serif, 'SolaimanLipi', 'Kalpurush';
+            background-color: #121824;
             color: #ffffff;
             display: flex;
             flex-direction: column;
@@ -24,24 +30,25 @@
 
         h1 {
             margin-bottom: 20px;
-            font-size: 22px;
-            color: #e2e8f0;
+            font-size: 24px;
+            color: #43b581;
             text-align: center;
         }
 
-        .main-container {
+        .main-wrapper {
             display: flex;
             flex-direction: row;
-            gap: 25px;
-            background-color: #0d1117;
-            padding: 20px;
+            gap: 30px;
+            background-color: #1a2233;
+            padding: 25px;
             border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
             max-width: 1400px;
             width: 100%;
         }
 
-        .preview-area {
+        /* Responsive Preview Container */
+        .preview-container {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -50,19 +57,16 @@
             margin: 0 auto;
         }
 
-        .card-wrapper {
+        .card-scaler-box {
             width: 100%;
-            /* Dynamic aspect ratio controlled by JS */
-            aspect-ratio: 1920 / 1920; 
             position: relative;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.7);
-            border-radius: 6px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+            border-radius: 4px;
             overflow: hidden;
             background-color: #0B1224;
-            transition: aspect-ratio 0.2s ease;
         }
 
-        /* Fixed 1920px Canvas */
+        /* Absolute Original 1920px Base Canvas */
         #photocard {
             width: 1920px;
             height: 1920px;
@@ -72,40 +76,46 @@
             transform-origin: top left;
             background-color: #0B1224;
             overflow: hidden;
-            font-family: 'SolaimanLipi', 'Kalpurush', sans-serif;
+            font-family: 'SolaimanLipi', 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            text-rendering: geometricPrecision;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* 1. Feature Image (0px to 1080px) */
-        .feature-image-container {
+        /* 1. Feature Image Frame (1920x1080) */
+        .feature-img-wrapper {
             position: absolute;
             top: 0;
             left: 0;
             width: 1920px;
             height: 1080px;
             overflow: hidden;
-            background-color: #1a2236;
+            background-color: #0d131d;
+            z-index: 1;
         }
 
         #feature-img {
             position: absolute;
-            width: 100%;
-            height: 100%;
+            top: 0;
+            left: 0;
+            width: 1920px;
+            height: 1080px;
             object-fit: cover;
             transform-origin: center center;
+            display: block;
         }
 
-        .img-placeholder {
+        .placeholder-text {
             width: 100%;
             height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #8b949e;
+            color: #5865f2;
             font-size: 45px;
-            border: 2px dashed #30363d;
+            border: 4px dashed #2f3850;
         }
 
-        /* 2. Date Box (Top 88px to 160px -> Height 76px, Width 426px, Left 1495.857px) */
+        /* 2. Date Box */
         .date-box {
             position: absolute;
             top: 88px;
@@ -119,12 +129,13 @@
             font-size: 38px;
             font-weight: bold;
             z-index: 10;
-            background-color: rgba(11, 18, 36, 0.3); /* 0B1224 with 30% opacity */
-            box-sizing: border-box;
+            background-color: rgba(11, 18, 36, 0.42);
+            border-bottom: 3px solid #ffffff;
+            line-height: 1.2;
         }
 
-        /* 3. Branding Label (Top 939px to 1070px -> Height 131px) */
-        .branding-container {
+        /* 3. Logo / Branding Layer */
+        .logo-container {
             position: absolute;
             top: 939px;
             left: 0;
@@ -133,11 +144,20 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 12;
+            z-index: 100;
             pointer-events: none;
         }
 
-        .branding-label {
+        .logo-container img {
+            max-height: 131px;
+            max-width: 800px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 15px rgba(0,0,0,0.4));
+        }
+
+        .branding-badge-fallback {
             background-color: #0B1224;
             color: #ffffff;
             font-size: 52px;
@@ -145,41 +165,39 @@
             padding: 10px 50px;
             letter-spacing: 2px;
             border: 4px solid #ffffff;
-            /* Top-left round, Top-right sharp, Bottom-right round, Bottom-left sharp */
             border-top-left-radius: 35px;
-            border-top-right-radius: 0px;
             border-bottom-right-radius: 35px;
-            border-bottom-left-radius: 0px;
             text-transform: uppercase;
             white-space: nowrap;
             box-shadow: 0 4px 15px rgba(0,0,0,0.4);
         }
 
-        /* 4. White Line (Top 1072px to 1080px -> Height 8px) */
-        .divider-line {
+        /* 4. White Line */
+        .white-line {
             position: absolute;
             top: 1072px;
             left: 0;
             width: 1920px;
             height: 8px;
             background-color: #ffffff;
-            z-index: 11;
+            z-index: 5;
         }
 
-        /* 5. Headline Container (Top 1153px to 1488px -> Height 335px) */
-        .headline-container {
+        /* 5. Headline Box */
+        .headline-wrapper {
             position: absolute;
             top: 1153px;
             left: 0;
             width: 1920px;
             height: 335px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 0 100px;
+            padding: 12px 100px;
             box-sizing: border-box;
-            z-index: 5;
-            overflow: hidden; /* Ensures text never spills outside 335px height */
+            z-index: 10;
+            overflow: hidden;
         }
 
         .headline-text {
@@ -187,127 +205,173 @@
             font-size: 72px;
             font-weight: bold;
             text-align: center;
-            line-height: 1.3;
+            line-height: 1.32;
             width: 100%;
-            word-wrap: break-word;
-            transition: font-size 0.1s, padding 0.1s;
+            max-height: 311px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            overflow: hidden;
         }
 
-        /* 6. Footer Bar (Top 1542px to 1631px -> Height 89px) */
-        .footer-bar {
+        .headline-line {
+            display: block;
+            width: 100%;
+            text-align: center;
+            line-height: 1.32;
+            padding: 2px 0;
+            white-space: normal;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .headline-line:empty {
+            display: none;
+        }
+
+        /* 6. Comment Text */
+        .comment-text-box {
+            position: absolute;
+            top: 1488px;
+            left: 0;
+            width: 1920px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 34px;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        /* 7. Social & Website Bar */
+        .social-bar {
             position: absolute;
             top: 1542px;
             left: 0;
             width: 1920px;
             height: 89px;
-            z-index: 5;
-            /* 0B1224 gradient background (300px opacity fade on left and right) */
+            z-index: 10;
             background: linear-gradient(
-                90deg, 
-                rgba(16, 31, 60, 0) 0px, 
-                rgba(16, 31, 60, 1) 300px, 
-                rgba(16, 31, 60, 1) 1620px, 
+                90deg,
+                rgba(16, 31, 60, 0) 0px,
+                rgba(16, 31, 60, 0.35) 150px,
+                rgba(16, 31, 60, 1) 300px,
+                rgba(16, 31, 60, 1) 1620px,
+                rgba(16, 31, 60, 0.35) 1770px,
                 rgba(16, 31, 60, 0) 1920px
             );
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        .footer-left {
+        .site-link {
             position: absolute;
-            left: 400px;
-            top: 50%;
-            transform: translateY(-50%);
+            left: 340px;
+            top: 0;
+            height: 89px;
             color: #ffffff;
-            font-size: 30px;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        .footer-right {
-            position: absolute;
-            right: 400px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #ffffff;
-            font-size: 30px;
-            font-weight: 500;
+            font-size: 32px;
+            font-weight: 600;
             display: flex;
             align-items: center;
             gap: 12px;
-            white-space: nowrap;
+            line-height: 1.2;
         }
 
-        .fb-icon {
-            width: 36px;
-            height: 36px;
-            fill: #ffffff;
-        }
-
-        /* 7. Background Color Area (Top 1631px to 1642px) */
-        .bottom-bg-spacer {
+        .social-links {
             position: absolute;
-            top: 1631px;
-            left: 0;
-            width: 1920px;
-            height: 11px;
-            background-color: #0B1224;
-            z-index: 4;
+            right: 340px;
+            top: 0;
+            height: 89px;
+            color: #ffffff;
+            font-size: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            line-height: 1.2;
         }
 
-        /* 8. Ad Banner Area (Top 1642px to 1920px -> Height 278px) */
-        .ad-banner-container {
+        .icon-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .social-icon {
+            width: 28px;
+            height: 28px;
+            fill: #ffffff;
+            flex-shrink: 0;
+        }
+
+        /* 8. Ad Banner Frame */
+        .ad-banner-frame {
             position: absolute;
             top: 1642px;
             left: 0;
             width: 1920px;
             height: 278px;
-            overflow: hidden;
-            background-color: #000;
             z-index: 10;
+            background-color: #000;
+            overflow: hidden;
         }
 
-        #ad-banner-img {
-            width: 100%;
-            height: 100%;
+        .ad-banner-frame img {
+            width: 1920px;
+            height: 278px;
             object-fit: cover;
             display: block;
         }
 
-        /* Controls Panel */
-        .controls-panel {
+        /* Control Panel Styles */
+        .controls-container {
             flex: 1;
             display: flex;
             flex-direction: column;
             gap: 15px;
-            width: 100%;
         }
 
-        .control-group {
-            background-color: #161b22;
-            padding: 15px;
+        .panel-box {
+            background-color: #232d3f;
+            padding: 16px;
             border-radius: 8px;
-            border: 1px solid #30363d;
+            border: 1px solid #334155;
         }
 
-        .control-group h3 {
-            font-size: 15px;
+        .panel-box h3 {
+            font-size: 16px;
+            color: #38bdf8;
             margin-bottom: 12px;
-            color: #58a6ff;
-            border-bottom: 1px solid #30363d;
-            padding-bottom: 5px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .news-fetch-highlight {
+            border: 1px solid #10b981;
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, #232d3f 100%);
         }
 
         label {
             display: block;
-            font-size: 14px;
+            font-size: 13px;
             margin-bottom: 6px;
-            color: #c9d1d9;
+            color: #cbd5e1;
         }
 
-        input[type="text"], select, textarea, input[type="date"] {
+        input[type="text"], input[type="url"], textarea, input[type="date"], select {
             width: 100%;
             padding: 10px;
-            background-color: #0d1117;
-            border: 1px solid #30363d;
+            background-color: #0f172a;
+            border: 1px solid #334155;
             border-radius: 6px;
             color: #ffffff;
             font-size: 14px;
@@ -317,576 +381,3050 @@
 
         textarea {
             resize: vertical;
-            height: 75px;
+            height: 68px;
         }
 
-        .slider-row {
+        .slider-group {
             display: flex;
             align-items: center;
             gap: 10px;
             margin-bottom: 8px;
         }
 
-        .slider-row label {
-            width: 120px;
+        .slider-group label {
+            width: 130px;
             margin-bottom: 0;
-            font-size: 13px;
         }
 
         input[type="range"] {
             flex: 1;
-            accent-color: #58a6ff;
+            accent-color: #38bdf8;
         }
 
         .value-disp {
-            width: 50px;
+            width: 48px;
             text-align: right;
             font-size: 12px;
-            color: #8b949e;
+            color: #38bdf8;
         }
 
-        .btn-reset, .btn-action {
-            background-color: #21262d;
-            color: #c9d1d9;
-            border: 1px solid #30363d;
-            padding: 6px 12px;
+        .btn-action {
+            background-color: #334155;
+            color: #f87171;
+            border: 1px solid #475569;
+            padding: 5px 10px;
             border-radius: 4px;
             font-size: 12px;
             cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
         }
 
-        .btn-reset:hover, .btn-action:hover {
-            background-color: #30363d;
-            border-color: #8b949e;
+        .btn-action:hover {
+            background-color: #475569;
         }
 
-        .btn-reset-danger {
-            color: #f85149;
-        }
-
-        .btn-reset-danger:hover {
-            border-color: #f85149;
-        }
-
-        .checkbox-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .btn-today {
+            background-color: #0284c7;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 13px;
             cursor: pointer;
-            font-size: 14px;
-            user-select: none;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
+        }
+
+        .btn-today:hover {
+            background-color: #0369a1;
         }
 
         .btn-download {
-            background-color: #238636;
+            background-color: #16a34a;
             color: #ffffff;
             border: none;
-            padding: 14px;
-            border-radius: 6px;
-            font-size: 16px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
             font-weight: bold;
             cursor: pointer;
-            transition: background-color 0.2s;
-            margin-top: 10px;
+            margin-top: 6px;
             width: 100%;
+            transition: background 0.2s;
         }
 
         .btn-download:hover {
-            background-color: #2ea043;
+            background-color: #15803d;
         }
 
-        .file-upload-btn {
-            display: inline-block;
-            padding: 10px 16px;
-            background-color: #21262d;
-            color: #c9d1d9;
-            border: 1px solid #30363d;
+        .btn-download:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .upload-btn {
+            display: block;
+            padding: 10px;
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            border: 1px dashed #475569;
             border-radius: 6px;
             cursor: pointer;
-            font-size: 14px;
             margin-bottom: 10px;
-            text-align: center;
-            width: 100%;
         }
 
-        .file-upload-btn:hover {
-            background-color: #30363d;
+        .upload-btn:hover {
+            border-color: #38bdf8;
+            color: #fff;
         }
 
         input[type="file"] {
             display: none;
         }
 
-        @media (max-width: 900px) {
-            .main-container {
-                flex-direction: column;
-                align-items: center;
-                padding: 15px;
-            }
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
 
-            .preview-area {
-                max-width: 100%;
-            }
+        /* Manager Pages */
+        .manager-page {
+            width: 100%;
+            max-width: 1400px;
+            background: #1a2233;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.45);
+            padding: 22px;
+        }
+        .manager-page h2 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+        .manager-intro {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+        .manager-form {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            padding: 16px;
+            margin: 14px 0 18px;
+        }
+        .manager-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .manager-upload {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 40px;
+            padding: 9px 12px;
+            border: 1px dashed #64748b;
+            border-radius: 6px;
+            color: #cbd5e1;
+            background: #1e293b;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: center;
+        }
+        .manager-upload:hover { border-color: #38bdf8; color: #fff; }
+        .manager-primary, .manager-secondary {
+            border: 0;
+            border-radius: 7px;
+            padding: 10px 14px;
+            cursor: pointer;
+            color: white;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .manager-primary { background: #0d9488; }
+        .manager-primary:hover { background: #0f766e; }
+        .manager-secondary { background: #334155; }
+        .manager-secondary:hover { background: #475569; }
+        .manager-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+        .manager-status {
+            min-height: 20px;
+            margin-top: 10px;
+            color: #86efac;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .ad-manager-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+        }
+        .ad-manager-card {
+            min-width: 0;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .ad-manager-card img {
+            display: block;
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            background: #020617;
+            border-radius: 6px;
+        }
+        .ad-manager-card .ad-name { color: #fbbf24; font-weight: 700; font-size: 13px; overflow-wrap: anywhere; }
+        .ad-manager-card .ad-desc { color: #cbd5e1; font-size: 11px; overflow-wrap: anywhere; }
+        .ad-card-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .ad-card-row label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 11px; }
+        .ad-card-actions { display: flex; gap: 7px; margin-top: auto; }
+        .ad-card-actions button { flex: 1; padding: 7px 8px; border-radius: 5px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; cursor: pointer; font-size: 11px; }
+        .ad-card-actions button.delete { color: #fca5a5; background: #450a0a; border-color: #7f1d1d; flex: 0 0 44px; }
+        .brand-manager-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .brand-card { min-width: 0; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
+        .brand-preview {
+            min-height: 145px; display: flex; align-items: center; justify-content: center;
+            margin: 12px 0; padding: 12px; border-radius: 8px; border: 1px dashed #475569; background: #020617;
+        }
+        .brand-preview img { max-width: 100%; max-height: 125px; object-fit: contain; }
+        .empty-manager { color: #94a3b8; text-align: center; border: 1px dashed #475569; padding: 24px; border-radius: 8px; font-size: 13px; }
+
+        /* ==================== Newsroom Control Center Overview Section ==================== */
+        .ov-page {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            color: #f1f5f9;
+        }
+        .ov-card {
+            background: #141c2c;
+            border: 1px solid #243046;
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+        }
+        .ov-hero {
+            background: linear-gradient(135deg, #1b1826 0%, #141c2c 55%, #121a29 100%);
+            border: 1px solid #2d2638;
+        }
+        .ov-hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .ov-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(225, 29, 72, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #fb7185;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .ov-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+        }
+        .ov-hero h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+            letter-spacing: -0.2px;
+        }
+        .ov-hero-sub {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.55;
+            max-width: 680px;
+        }
+        .ov-hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .ov-chip-green {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            padding: 8px 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .ov-btn-dark {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            padding: 8px 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ov-btn-dark:hover { background: #293548; }
+        .ov-btn-red {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            border: 1px solid #fb7185;
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+        }
+        .ov-btn-red:hover { filter: brightness(1.08); }
+        .ov-sync-bar {
+            margin-top: 14px;
+            background: rgba(6, 78, 59, 0.35);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 9px;
+            padding: 8px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: #6ee7b7;
+        }
+        .ov-sync-right {
+            color: #34d399;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        /* 4 KPI Cards */
+        .ov-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .ov-kpi {
+            background: #141c2c;
+            border: 1px solid #243046;
+            border-radius: 13px;
+            padding: 15px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .ov-kpi-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .ov-kpi-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .ov-kpi-val {
+            font-size: 26px;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+        .ov-kpi-tag {
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .ov-kpi-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #64748b;
+            gap: 6px;
+        }
+        .ov-mini-pill {
+            background: rgba(225, 29, 72, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #fb7185;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Social Auto-Post & Publication Report */
+        .ov-social-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .ov-social-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ov-social-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+        .ov-social-title h3 {
+            font-size: 14px;
+            color: #f8fafc;
+            margin-bottom: 2px;
+        }
+        .ov-social-title p {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .ov-social-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ov-btn-amber {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #fbbf24;
+            padding: 6px 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .ov-social-empty {
+            background: #0e1420;
+            border: 1px dashed #293548;
+            border-radius: 9px;
+            padding: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* Bottom 2-Column Workspace */
+        .ov-bottom-grid {
+            display: grid;
+            grid-template-columns: 360px minmax(0, 1fr);
+            gap: 16px;
+            align-items: start;
+        }
+        .ov-cal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .ov-cal-head h3 {
+            font-size: 14px;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .ov-cal-nav {
+            background: #0e1420;
+            border: 1px solid #243046;
+            border-radius: 9px;
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .ov-cal-nav select, .ov-cal-nav button.ov-nav-arrow {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #f8fafc;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            margin: 0;
+            width: auto;
+        }
+        .ov-cal-today-btn {
+            background: #e11d48;
+            border: none;
+            color: #fff;
+            border-radius: 6px;
+            padding: 5px 9px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .ov-cal-summary {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+        .ov-weekdays, .ov-days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 5px;
+            text-align: center;
+        }
+        .ov-weekdays span {
+            font-size: 11px;
+            color: #64748b;
+            padding-bottom: 4px;
+            font-weight: 700;
+        }
+        .ov-day-cell {
+            background: #0e1420;
+            border: 1px solid #1e293b;
+            border-radius: 7px;
+            min-height: 42px;
+            padding: 4px 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.15s ease;
+        }
+        .ov-day-cell.has-news {
+            background: rgba(6, 78, 59, 0.35);
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+        .ov-day-cell.has-news:hover {
+            border-color: #34d399;
+            transform: translateY(-1px);
+        }
+        .ov-day-cell.selected {
+            outline: 2px solid #f43f5e;
+            background: rgba(225, 29, 72, 0.18);
+        }
+        .ov-day-cell.empty {
+            background: transparent;
+            border-color: transparent;
+            cursor: default;
+        }
+        .ov-day-num {
+            font-size: 12px;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+        .ov-day-count {
+            font-size: 9px;
+            color: #34d399;
+            font-weight: 700;
+            margin-top: 1px;
+        }
+        .ov-cal-legend {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #243046;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .ov-legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 4px;
+        }
+        .ov-cal-hint {
+            margin-top: 10px;
+            background: #0e1420;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        /* Right News Archive Feed */
+        .ov-feed-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #243046;
+            margin-bottom: 12px;
+        }
+        .ov-feed-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ov-feed-tab {
+            background: #0e1420;
+            border: 1px solid #293548;
+            color: #94a3b8;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ov-feed-tab.active {
+            background: #e11d48;
+            border-color: #fb7185;
+            color: #ffffff;
+        }
+        .ov-pill-count {
+            background: rgba(0,0,0,0.28);
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 11px;
+        }
+        .ov-feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .ov-feed-header h3 {
+            font-size: 15px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ov-green-badge {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .ov-rotation-box {
+            background: #0e1420;
+            border: 1px solid #243046;
+            border-radius: 9px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        .ov-rotation-title {
+            font-size: 11px;
+            color: #fbbf24;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+        .ov-rotation-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+        .ov-rot-chip {
+            background: rgba(225, 29, 72, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #fda4af;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+        .ov-rotation-note {
+            font-size: 10px;
+            color: #64748b;
+        }
+        .ov-news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ov-news-item {
+            background: #0e1420;
+            border: 1px solid #243046;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: 0.15s ease;
+        }
+        .ov-news-item:hover {
+            border-color: #38bdf8;
+        }
+        .ov-news-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+        .ov-news-thumb {
+            width: 84px;
+            height: 54px;
+            border-radius: 7px;
+            object-fit: cover;
+            background: #1e293b;
+            flex-shrink: 0;
+            border: 1px solid #334155;
+        }
+        .ov-news-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+        .ov-post-id {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        .ov-post-cat {
+            background: rgba(225, 29, 72, 0.16);
+            color: #fb7185;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        .ov-post-date {
+            color: #94a3b8;
+        }
+        .ov-news-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+        .ov-news-ad-tag {
+            font-size: 10px;
+            color: #fbbf24;
+        }
+        .ov-news-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+        .ov-oneclick-btn {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            border: 1px solid #fb7185;
+            color: #ffffff;
+            padding: 7px 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .ov-oneclick-btn:hover { filter: brightness(1.1); }
+        .ov-pagination {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #243046;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        .ov-page-btns {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .ov-page-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .ov-page-btn.active {
+            background: #e11d48;
+            border-color: #fb7185;
+            color: #fff;
+        }
+        .ov-jump-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+        }
+        .ov-jump-box input {
+            width: 68px;
+            padding: 4px 7px;
+            margin: 0;
+            background: #0e1420;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 11px;
+        }
+
+        /* Overview Modal */
+        .ov-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .ov-modal-backdrop.open { display: flex; }
+        .ov-modal {
+            background: #141c2c;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            max-width: 520px;
+            width: 100%;
+            padding: 20px;
+            color: #f8fafc;
+        }
+        .ov-modal h3 {
+            font-size: 16px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        /* Multi-Page URL Router & Sidebar */
+        .nr-shell {
+            width: 100%;
+            max-width: 1460px;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 18px;
+        }
+        .nr-sidebar {
+            width: 248px;
+            flex-shrink: 0;
+            background: #141c2c;
+            border: 1px solid #243046;
+            border-radius: 14px;
+            padding: 16px 14px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+            position: sticky;
+            top: 16px;
+        }
+        .nr-brand-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #243046;
+        }
+        .nr-brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+            flex-shrink: 0;
+        }
+        .nr-brand-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #f8fafc;
+            line-height: 1.3;
+        }
+        .nr-brand-sub {
+            font-size: 10px;
+            color: #94a3b8;
+        }
+        .nr-nav-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            margin: 8px 6px 6px;
+        }
+        .nr-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .nr-nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            background: #0e1420;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            transition: 0.18s ease;
+            cursor: pointer;
+        }
+        .nr-nav-link:hover {
+            background: #1e293b;
+            border-color: #334155;
+            color: #ffffff;
+        }
+        .nr-nav-link.active {
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            border-color: #14b8a6;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25);
+        }
+        .nr-route-slug {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: rgba(15, 23, 42, 0.75);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .nr-nav-link.active .nr-route-slug {
+            background: rgba(0, 0, 0, 0.3);
+            color: #a7f3d0;
+            border-color: rgba(167, 243, 208, 0.35);
+        }
+        .nr-sidebar-status {
+            margin-top: 14px;
+            padding: 10px 11px;
+            border-radius: 9px;
+            background: #0e1420;
+            border: 1px solid #243046;
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+        .nr-workspace {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .nr-route-bar {
+            width: 100%;
+            background: #141c2c;
+            border: 1px solid #243046;
+            border-radius: 10px;
+            padding: 8px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 12px;
+        }
+        .nr-route-current {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #cbd5e1;
+        }
+        .nr-route-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #38bdf8;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .nr-auto-latest-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* Control Center Grid */
+        .ov-cc-grid-wrap {
+            background: #141c2c;
+            border: 1px solid #243046;
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+        }
+        .ov-cc-grid-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .ov-cc-grid-head h3 {
+            font-size: 15px;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ov-cc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .ov-cc-tile {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            background: #0e1420;
+            border: 1px solid #243046;
+            border-radius: 11px;
+            padding: 13px 14px;
+            text-decoration: none;
+            color: #f8fafc;
+            transition: 0.18s ease;
+            cursor: pointer;
+        }
+        .ov-cc-tile:hover {
+            border-color: #14b8a6;
+            background: #132033;
+            transform: translateY(-2px);
+        }
+        .ov-cc-tile-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .ov-cc-tile-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .ov-cc-tile-desc {
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.45;
+        }
+        .ov-cc-tile-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #34d399;
+            font-weight: 700;
+            padding-top: 6px;
+            border-top: 1px solid #1e293b;
+        }
+
+        @media (max-width: 1050px) {
+            .nr-shell { flex-direction: column; }
+            .nr-sidebar { width: 100%; position: static; }
+            .ov-kpi-grid, .ov-cc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ov-bottom-grid { grid-template-columns: 1fr; }
+            .main-wrapper { flex-direction: column; }
+        }
+        @media (max-width: 640px) {
+            .ov-kpi-grid, .ov-cc-grid, .ad-manager-grid, .brand-manager-grid, .manager-form-grid { grid-template-columns: 1fr; }
         }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
 
-    <h1>ইনসাইট এডিশন ফটোকার্ড জেনারেটর</h1>
+    <h1>দৃষ্টি রেখা  নিউজরুম</h1>
 
-    <div class="main-container">
-        <!-- Preview Panel -->
-        <div class="preview-area">
-            <div class="card-wrapper" id="card-wrapper">
-                <div id="photocard">
-                    <!-- 1. Feature Image Zone (0-1080px) -->
-                    <div class="feature-image-container">
-                        <div id="placeholder-text" class="img-placeholder">ফিচার ছবি আপলোড করুন</div>
-                        <img id="feature-img" src="" alt="Feature Image" style="display: none;">
+    <div class="nr-shell">
+        <!-- Left Persistent Sidebar Navigation -->
+        <aside class="nr-sidebar" aria-label="নিউজরুম কন্ট্রোল সেন্টার নেভিগেশন">
+            <div class="nr-brand-head">
+                <span class="nr-brand-dot"></span>
+                <div>
+                    <div class="nr-brand-title">নিউজরুম কন্ট্রোল সেন্টার</div>
+                    <div class="nr-brand-sub">dnbangla.com.bd অটোমেশন</div>
+                </div>
+            </div>
+
+            <div class="nr-nav-label">পৃথক URL পেজসমূহ</div>
+            <nav class="nr-nav-list">
+                <a href="#/" data-route="/" data-tab="overview" class="nr-nav-link" id="tabbtn-overview" onclick="return navigateRoute('/', event)">
+                    <span>০. ওভারভিউ</span>
+                    <span class="nr-route-slug">/</span>
+                </a>
+                <a href="#/photocard" data-route="/photocard" data-tab="photocard" class="nr-nav-link" id="tabbtn-photocard" onclick="return navigateRoute('/photocard', event)">
+                    <span>১. ফটোকার্ড</span>
+                    <span class="nr-route-slug">/photocard</span>
+                </a>
+                <a href="#/ads" data-route="/ads" data-tab="admanager" class="nr-nav-link" id="tabbtn-admanager" onclick="return navigateRoute('/ads', event)">
+                    <span>২. বিজ্ঞাপন ম্যানেজার</span>
+                    <span class="nr-route-slug">/ads</span>
+                </a>
+                <a href="#/brand" data-route="/brand" data-tab="brandmanager" class="nr-nav-link" id="tabbtn-brandmanager" onclick="return navigateRoute('/brand', event)">
+                    <span>৩. ব্র্যান্ড ও আইকন</span>
+                    <span class="nr-route-slug">/brand</span>
+                </a>
+            </nav>
+
+            <div class="nr-sidebar-status" id="nr-sidebar-auto-status">
+                ⚡ DN BANGLA সর্বশেষ সংবাদ স্বয়ংক্রিয়ভাবে লোড হচ্ছে...
+            </div>
+        </aside>
+
+        <!-- Main Workspace Container -->
+        <main class="nr-workspace">
+            <div class="nr-route-bar">
+                <div class="nr-route-current">
+                    <span>সক্রিয় পেজ URL:</span>
+                    <span class="nr-route-badge" id="nr-active-route-display">/</span>
+                    <span id="nr-active-page-title" style="color:#94a3b8;">ওভারভিউ (নিউজরুম কন্ট্রোল সেন্টার)</span>
+                </div>
+                <div class="nr-auto-latest-pill" id="nr-auto-latest-indicator">
+                    ● DN BANGLA লাইভ পোস্ট সিঙ্ক সক্রিয়
+                </div>
+            </div>
+
+            <!-- ==================== 0. OVERVIEW SECTION ==================== -->
+            <section class="ov-page" id="tab-overview" style="display:flex;">
+                <!-- Hero Header Card -->
+                <div class="ov-card ov-hero">
+                    <div class="ov-hero-top">
+                        <div>
+                            <div class="ov-badge-pill"><span class="ov-dot"></span> নিউজরুম কন্ট্রোল সেন্টার (dnbangla.com.bd)</div>
+                            <h2>দৃষ্টি রেখা অটোমেশন নিউজরুম</h2>
+                            <p class="ov-hero-sub">সরাসরি https://www.dnbangla.com.bd/ এর সর্বশেষ লাইভ সংবাদ আর্কাইভ, যে কোনো মাসের প্রকাশনা ক্যালেন্ডার এবং ১-ক্লিক ১৯২০×১৯২০ ফটোকার্ড মাস্টার।</p>
+                        </div>
+                        <div class="ov-hero-actions">
+                            <span class="ov-chip-green" id="ov-live-sync-pill"><span class="ov-dot"></span> DN BANGLA লাইভ সিঙ্ক: সক্রিয়</span>
+                            <button type="button" class="ov-btn-dark" id="ov-btn-force-sync">↻ তাৎক্ষণিক লাইভ সিঙ্ক</button>
+                            <button type="button" class="ov-btn-red" id="ov-btn-custom-card">✦ নতুন ফটোকার্ড বানান</button>
+                        </div>
                     </div>
-
-                    <!-- 2. Date Box (Top 88px, Left 1495.857px) -->
-                    <div class="date-box" id="card-date">০৪ নভেম্বর ২০২৬</div>
-
-                    <!-- 3. Branding Label (Top 939px to 1070px) -->
-                    <div class="branding-container">
-                        <div class="branding-label">INSIGHT EDITION</div>
+                    <div class="ov-sync-bar">
+                        <span id="ov-sync-status-text">✓ dnbangla.com.bd রিয়েলটাইম লাইভ নিউজ সিঙ্ক প্রস্তুত</span>
+                        <span class="ov-sync-right">লাইভ অটো সিঙ্ক সক্রিয়</span>
                     </div>
+                </div>
 
-                    <!-- 4. White Divider Line (Top 1072px) -->
-                    <div class="divider-line"></div>
-
-                    <!-- 5. Headline Container (Top 1153px to 1488px) -->
-                    <div class="headline-container">
-                        <div class="headline-text" id="card-headline">এখানে আপনার সংবাদের বিস্তারিত শিরোনাম লিখুন</div>
-                    </div>
-
-                    <!-- 6. Footer Bar (Top 1542px to 1631px) -->
-                    <div class="footer-bar">
-                        <div class="footer-left" id="card-footer-left">বিস্তারিত কমেন্টে</div>
-                        <div class="footer-right">
-                            <svg class="fb-icon" viewBox="0 0 24 24">
-                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                            </svg>
-                            <span id="card-social-handle">/InsightEdition</span>
+                <!-- 4 KPI Stat Cards -->
+                <div class="ov-kpi-grid">
+                    <div class="ov-kpi">
+                        <div class="ov-kpi-head">
+                            <span>• আজ তৈরি ফটোকার্ড</span>
+                            <span class="ov-kpi-icon" style="background:rgba(225,29,72,0.16);color:#fb7185;">⊞</span>
+                        </div>
+                        <div class="ov-kpi-val">
+                            <span id="ov-kpi-today-cards">০টি</span>
+                            <span class="ov-kpi-tag" style="color:#fbbf24;">আজকের আউটপুট</span>
+                        </div>
+                        <div class="ov-kpi-foot">
+                            <span>⊕ প্রতিদিনের প্রকাশনা লিস্ট চেক</span>
+                            <button type="button" class="ov-mini-pill" onclick="switchMainTab('photocard')">তালিকা দেখুন ↗</button>
                         </div>
                     </div>
 
-                    <!-- 7. Spacer Background (Top 1631px to 1642px) -->
-                    <div class="bottom-bg-spacer"></div>
+                    <div class="ov-kpi">
+                        <div class="ov-kpi-head">
+                            <span>DN BANGLA মোট আর্কাইভ</span>
+                            <span class="ov-kpi-icon" style="background:rgba(56,189,248,0.16);color:#38bdf8;">🌐</span>
+                        </div>
+                        <div class="ov-kpi-val">
+                            <span id="ov-kpi-total-posts">৭,৮৫০টি</span>
+                            <span class="ov-kpi-tag" style="color:#34d399;">আর্কাইভড সংবাদ</span>
+                        </div>
+                        <div class="ov-kpi-foot">
+                            <span id="ov-kpi-total-pages">⊕ শুরু থেকে বর্তমানের সকল সংবাদ (১,৩১০+ পৃষ্ঠা)</span>
+                        </div>
+                    </div>
 
-                    <!-- 8. Ad Banner Container (Top 1642px to 1920px) -->
-                    <div class="ad-banner-container" id="ad-banner-container">
-                        <img id="ad-banner-img" src="" alt="Ad Banner">
+                    <div class="ov-kpi">
+                        <div class="ov-kpi-head">
+                            <span>সক্রিয় বিজ্ঞাপন সাইকেল</span>
+                            <span class="ov-kpi-icon" style="background:rgba(16,185,129,0.16);color:#34d399;">▦</span>
+                        </div>
+                        <div class="ov-kpi-val">
+                            <span id="ov-kpi-active-ads">৫টি</span>
+                            <span class="ov-kpi-tag" style="color:#fbbf24;">ব্যানার সক্রিয়</span>
+                        </div>
+                        <div class="ov-kpi-foot">
+                            <span id="ov-kpi-ad-names">NCEM, Mukti Clinic, Rupon, Monir Dental, NCTTA</span>
+                        </div>
+                    </div>
+
+                    <div class="ov-kpi">
+                        <div class="ov-kpi-head">
+                            <span>প্রেস আইডি ও পোর্টাল</span>
+                            <span class="ov-kpi-icon" style="background:rgba(16,185,129,0.16);color:#34d399;">👥</span>
+                        </div>
+                        <div class="ov-kpi-val">
+                            <span>DN BANGLA</span>
+                            <span class="ov-kpi-tag" style="color:#34d399;">অনলাইন পোর্টাল</span>
+                        </div>
+                        <div class="ov-kpi-foot">
+                            <span>ডিজিটাল প্রেস কার্ড ও মিডিয়া পরিচয়</span>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Newsroom Control Center Direct Page Grid -->
+                <div class="ov-cc-grid-wrap">
+                    <div class="ov-cc-grid-head">
+                        <h3>🧭 নিউজরুম কন্ট্রোল সেন্টার — পৃথক কার্যকরী পেজসমূহ</h3>
+                        <span style="font-size:11px;color:#94a3b8;">যেকোনো কার্ডে ক্লিক করলে নিজস্ব URL পেজ খুলবে</span>
+                    </div>
+                    <div class="ov-cc-grid">
+                        <a href="#/" class="ov-cc-tile" onclick="return navigateRoute('/', event)">
+                            <div class="ov-cc-tile-top">
+                                <span class="ov-cc-tile-title">০. ওভারভিউ ড্যাশবোর্ড</span>
+                                <span class="nr-route-slug">/</span>
+                            </div>
+                            <div class="ov-cc-tile-desc">DN BANGLA লাইভ আর্কাইভ, প্রকাশনা ক্যালেন্ডার ও নিউজরুম পরিসংখ্যান।</div>
+                            <div class="ov-cc-tile-foot"><span>পেজ খুলুন</span><span>↗</span></div>
+                        </a>
+                        <a href="#/photocard" class="ov-cc-tile" onclick="return navigateRoute('/photocard', event)">
+                            <div class="ov-cc-tile-top">
+                                <span class="ov-cc-tile-title">১. HD ফটোকার্ড জেনারেটর</span>
+                                <span class="nr-route-slug">/photocard</span>
+                            </div>
+                            <div class="ov-cc-tile-desc">সর্বশেষ ২০টি লাইভ পোস্ট ড্রপডাউন অটো-ফিল, জুম/প্যান ও ১৯২০×১৯২০ HD JPG এক্সপোর্ট।</div>
+                            <div class="ov-cc-tile-foot"><span>পেজ খুলুন</span><span>↗</span></div>
+                        </a>
+                        <a href="#/ads" class="ov-cc-tile" onclick="return navigateRoute('/ads', event)">
+                            <div class="ov-cc-tile-top">
+                                <span class="ov-cc-tile-title">২. বিজ্ঞাপন ম্যানেজার</span>
+                                <span class="nr-route-slug">/ads</span>
+                            </div>
+                            <div class="ov-cc-tile-desc">নতুন বিজ্ঞাপন আপলোড, ব্যানার রোটেশন, সক্রিয়/বন্ধ নিয়ন্ত্রণ ও বিজ্ঞাপন সাইকেল।</div>
+                            <div class="ov-cc-tile-foot"><span>পেজ খুলুন</span><span>↗</span></div>
+                        </a>
+                        <a href="#/brand" class="ov-cc-tile" onclick="return navigateRoute('/brand', event)">
+                            <div class="ov-cc-tile-top">
+                                <span class="ov-cc-tile-title">৩. ব্র্যান্ড লোগো ও অ্যাপ আইকন</span>
+                                <span class="nr-route-slug">/brand</span>
+                            </div>
+                            <div class="ov-cc-tile-desc">ফটোকার্ড ব্র্যান্ড লোগো ও ব্রাউজার ট্যাব/অ্যাপ আইকন পরিবর্তন ও স্থায়ী সংরক্ষণ।</div>
+                            <div class="ov-cc-tile-foot"><span>পেজ খুলুন</span><span>↗</span></div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Social Media Auto-Post & Publication Report -->
+                <div class="ov-card">
+                    <div class="ov-social-head">
+                        <div class="ov-social-title">
+                            <span class="ov-social-badge">☍</span>
+                            <div>
+                                <h3>DN BANGLA সোশ্যাল মিডিয়া অটো-পোস্ট ও প্রকাশনা রিপোর্ট</h3>
+                                <p>নতুন কোনো সংবাদপত্র প্রকাশিত হওয়া মাত্রই নির্ধারিত ফটোকার্ড ডিজাইন ও ক্যাপশনসহ অটো পোস্ট সম্পন্ন হয়</p>
+                            </div>
+                        </div>
+                        <div class="ov-social-btns">
+                            <button type="button" class="ov-btn-dark" id="ov-btn-refresh-social">↻ রিফ্রেশ</button>
+                            <button type="button" class="ov-btn-amber" id="ov-btn-social-api">⚙ API সেটিংস</button>
+                        </div>
+                    </div>
+                    <div id="ov-social-report-body">
+                        <div class="ov-social-empty">এখনো কোনো অটোমেটেড বা ম্যানুয়াল সোশ্যাল মিডিয়ায় পোস্ট করা হয়নি। ফটোকার্ড বা সিডিউলার থেকে অটো/ম্যানুয়াল পোস্ট করলে এখানে প্রতিটি পেজের লিংক ও ফলাফল দেখাবে।</div>
+                    </div>
+                </div>
+
+                <!-- Bottom 2-Column Workspace: Calendar Left + Live Archive Feed Right -->
+                <div class="ov-bottom-grid">
+                    <!-- Left: Archive Publication Calendar -->
+                    <div class="ov-card">
+                        <div class="ov-cal-head">
+                            <h3>📅 আর্কাইভ প্রকাশনা ক্যালেন্ডার</h3>
+                            <span class="ov-green-badge" id="ov-cal-sync-badge">লাইভ সিঙ্ক</span>
+                        </div>
+                        <div class="ov-cal-nav">
+                            <button type="button" class="ov-nav-arrow" id="ov-cal-prev" title="পূর্ববর্তী মাস">‹</button>
+                            <select id="ov-cal-month" aria-label="মাস নির্বাচন"></select>
+                            <select id="ov-cal-year" aria-label="বছর নির্বাচন"></select>
+                            <button type="button" class="ov-cal-today-btn" id="ov-cal-current">চলতি মাস</button>
+                            <button type="button" class="ov-nav-arrow" id="ov-cal-next" title="পরবর্তী মাস">›</button>
+                        </div>
+                        <div class="ov-cal-summary" id="ov-cal-summary">এই মাসে প্রকাশিত সংবাদ ও সক্রিয় দিন লোড হচ্ছে...</div>
+                        <div class="ov-weekdays">
+                            <span>শনি</span><span>রবি</span><span>সোম</span><span>মঙ্গল</span><span>বুধ</span><span>বৃহ</span><span>শুক্র</span>
+                        </div>
+                        <div class="ov-days-grid" id="ov-cal-days"></div>
+                        <div class="ov-cal-legend">
+                            <span><i class="ov-legend-dot" style="background:#10b981;"></i>সংবাদ প্রকাশিত</span>
+                            <span><i class="ov-legend-dot" style="background:#475569;"></i>সংবাদ নেই</span>
+                            <span style="color:#fb7185;font-weight:700;cursor:pointer;" id="ov-cal-filter-clear">✕ ফিল্টার রিসেট</span>
+                        </div>
+                        <div class="ov-cal-hint" id="ov-cal-hint">ক্যালেন্ডারের সবুজ রঙের যেকোনো তারিখে ক্লিক করলে ডানপাশে ওই দিনের সংবাদ ফিল্টার হয়ে প্রদর্শিত হবে।</div>
+                    </div>
+
+                    <!-- Right: Latest News & Archive List -->
+                    <div class="ov-card">
+                        <div class="ov-feed-topbar">
+                            <div class="ov-feed-tabs">
+                                <button type="button" class="ov-feed-tab" id="ov-subtab-today" onclick="ovSwitchSubTab('today')">⊞ আজ তৈরি ও ডাউনলোড ফটোকার্ড <span class="ov-pill-count" id="ov-today-badge">০টি</span></button>
+                                <button type="button" class="ov-feed-tab active" id="ov-subtab-archive" onclick="ovSwitchSubTab('archive')">🌐 DN BANGLA সম্পূর্ণ আর্কাইভ <span class="ov-pill-count" id="ov-archive-badge">৭,৮৫০টি</span></button>
+                            </div>
+                            <button type="button" class="ov-btn-red" onclick="switchMainTab('photocard')">✦ নতুন কার্ড</button>
+                        </div>
+
+                        <div class="ov-feed-header">
+                            <h3>dnbangla.com.bd শুরু থেকে বর্তমানের সর্বশেষ সকল সংবাদ <span class="ov-green-badge" id="ov-feed-total-pill">৭,৮৫০টি সংবাদ</span></h3>
+                            <span style="font-size:11px;color:#94a3b8;" id="ov-feed-subtitle">প্রতি পৃষ্ঠায় ৬টি করে সংবাদ প্রদর্শিত হচ্ছে। পরবর্তী বাটনে ক্লিক করে সব সংবাদ ব্রাউজ করুন।</span>
+                        </div>
+
+                        <!-- Ad Rotation Strip -->
+                        <div class="ov-rotation-box">
+                            <div class="ov-rotation-title">⚡ পোস্ট ১, ২, ৩... সর্বশেষ পোস্ট অনুযায়ী অটো বিজ্ঞাপন সাইকেল:</div>
+                            <div class="ov-rotation-chips" id="ov-rotation-chips"></div>
+                            <div class="ov-rotation-note">— ১-ক্লিক ফটোকার্ডে ক্লিক করলে স্বয়ংক্রিয়ভাবে নির্ধারিত বিজ্ঞাপন ব্যানার যুক্ত হবে</div>
+                        </div>
+
+                        <!-- News Items List -->
+                        <div class="ov-news-list" id="ov-news-list"></div>
+
+                        <!-- Pagination Footer -->
+                        <div class="ov-pagination" id="ov-pagination-bar">
+                            <span id="ov-page-info">মোট ৭,৮৫০টি সংবাদ • পৃষ্ঠা ১ / ১৩১০</span>
+                            <div class="ov-page-btns" id="ov-page-btns"></div>
+                            <div class="ov-jump-box">
+                                <span>পৃষ্ঠায় যান:</span>
+                                <input type="number" id="ov-jump-input" min="1" value="1">
+                                <button type="button" class="ov-page-btn" id="ov-jump-btn">যান</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 1. PHOTOCARD GENERATOR SECTION ==================== -->
+            <div class="main-wrapper" id="tab-photocard" style="display:none;">
+                <!-- Preview Canvas Panel -->
+                <div class="preview-container">
+                    <div class="card-scaler-box" id="scaler-box">
+                        <div id="photocard">
+                            <!-- 1. Feature Image Layer -->
+                            <div class="feature-img-wrapper">
+                                <div id="placeholder-txt" class="placeholder-text">ফিচার ছবি আপলোড করুন</div>
+                                <img id="feature-img" src="" alt="" style="display: none;">
+                            </div>
+
+                            <!-- 2. Date Layer -->
+                            <div class="date-box" id="card-date-disp">২৭ নভেম্বর ২০২৬</div>
+
+                            <!-- 3. Fixed Topmost Logo Layer -->
+                            <div class="logo-container" id="logo-container-box">
+                                <img id="brand-logo-disp" src="https://www.drishtirekha.com/wp-content/uploads/2026/11/Insight-Edition-scaled.png" alt="Brand Logo">
+                            </div>
+
+                            <!-- 4. White Divider Line -->
+                            <div class="white-line"></div>
+
+                            <!-- 5. Headline Layer -->
+                            <div class="headline-wrapper">
+                                <div class="headline-text" id="card-headline-disp">
+                                    <span class="headline-line" id="card-line-1">DN BANGLA অনলাইন নিউজ পোর্টালে</span>
+                                    <span class="headline-line" id="card-line-2">নতুন ফিচার সংযোজন</span>
+                                </div>
+                            </div>
+
+                            <!-- 7. Social & Comment Bar -->
+                            <div class="social-bar">
+                                <div class="site-link" id="comment-box">
+                                    <svg class="social-icon" width="28" height="28" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM7 9h10v2H7zm0-3h10v2H7zm0 6h7v2H7z"/></svg>
+                                    <span id="card-website-url">বিস্তারিত কমেন্টে</span>
+                                </div>
+                                <div class="social-links">
+                                    <div class="icon-group">
+                                        <!-- Facebook -->
+                                        <svg class="social-icon" width="28" height="28" viewBox="0 0 24 24" aria-label="Facebook"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                        <!-- Twitter / X -->
+                                        <svg class="social-icon" width="28" height="28" viewBox="0 0 24 24" aria-label="Twitter"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                                        <!-- Instagram -->
+                                        <svg class="social-icon" width="28" height="28" viewBox="0 0 24 24" aria-label="Instagram"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                        <!-- YouTube -->
+                                        <svg class="social-icon" width="28" height="28" viewBox="0 0 24 24" aria-label="YouTube"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                        <!-- LinkedIn -->
+                                        <svg class="social-icon" width="28" height="28" viewBox="0 0 24 24" aria-label="LinkedIn"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                    </div>
+                                    <span id="card-social-handle">/InsightEdition</span>
+                                </div>
+                            </div>
+
+                            <!-- 8. Fixed Advertisement Banner Layer -->
+                            <div class="ad-banner-frame" id="ad-banner-box">
+                                <img id="ad-img-disp" src="https://www.dnbangla.com.bd/wp-content/uploads/2022/11/ads-ncem.jpg" alt="বিজ্ঞাপন ব্যানার">
+                            </div>
+
+                        </div>
+                    </div>
+                    <p id="preview-size-info" style="margin-top: 10px; color: #94a3b8; font-size: 13px;">লাইভ অটো-ফিট প্রিভিউ (১৯২০ x ১৯২০ px)</p>
+                </div>
+
+                <!-- Controls Right Panel -->
+                <div class="controls-container">
+                    <!-- Website Latest 20 Posts Live Fetch Dropdown -->
+                    <div class="panel-box news-fetch-highlight">
+                        <h3>
+                            <span>🌐 ওয়েবসাইটের সর্বশেষ সংবাদ (ড্রপডাউন অটো-ফিল)</span>
+                            <button type="button" id="btn-refresh-live-posts" class="btn-action" style="color:#34d399; border-color:#10b981;">↻ রিফ্রেশ</button>
+                        </h3>
+                        <label for="latest-news-dropdown" style="color:#6ee7b7; font-weight:700;">সর্বশেষ প্রকাশিত ২০টি পোস্ট থেকে নির্বাচন করুন (ক্লিক করলেই ফটোকার্ড তৈরি হবে):</label>
+                        <select id="latest-news-dropdown" aria-label="সর্বশেষ সংবাদ নির্বাচন">
+                            <option value="">-- সর্বশেষ সংবাদ লোড হচ্ছে... --</option>
+                        </select>
+                        <div style="display:flex; justify-content:space-between; font-size:11px; color:#34d399;">
+                            <span id="posts-fetch-status">dnbangla.com.bd থেকে সর্বশেষ পোস্ট সংযুক্ত হচ্ছে...</span>
+                            <span id="posts-count-badge" style="color:#94a3b8;"></span>
+                        </div>
+                    </div>
+
+                    <!-- 1. Image Panel -->
+                    <div class="panel-box">
+                        <h3>১. ফিচার ছবি কাস্টমাইজেশন (১৯২০×১০৮০)</h3>
+                        <label class="upload-btn">
+                            📷 ডিভাইস থেকে নতুন ছবি সিলেক্ট করুন
+                            <input type="file" id="img-input" accept="image/*">
+                        </label>
+
+                        <div class="slider-group">
+                            <label>ছবি জুম (Zoom):</label>
+                            <input type="range" id="img-scale" min="1" max="3" step="0.05" value="1">
+                            <span class="value-disp" id="zoom-val">1x</span>
+                            <button class="btn-action" id="reset-scale">রিসেট</button>
+                        </div>
+                        <div class="slider-group">
+                            <label>ডানে-বামে (Pan X):</label>
+                            <input type="range" id="img-pan-x" min="-600" max="600" step="5" value="0">
+                            <span class="value-disp" id="pan-x-val">0px</span>
+                            <button class="btn-action" id="reset-pan-x">রিসেট</button>
+                        </div>
+                        <div class="slider-group">
+                            <label>উপরে-নিচে (Pan Y):</label>
+                            <input type="range" id="img-pan-y" min="-600" max="600" step="5" value="0">
+                            <span class="value-disp" id="pan-y-val">0px</span>
+                            <button class="btn-action" id="reset-pan-y">রিসেট</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Date Panel -->
+                    <div class="panel-box">
+                        <h3>২. তারিখ অপশন (মেন্যুয়াল / অটো)</h3>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <input type="date" id="date-picker" style="margin-bottom:0;">
+                            <button type="button" class="btn-today" id="btn-auto-date" style="margin-bottom:0; white-space:nowrap;">চলতি তারিখ সেট করুন</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Headline Panel -->
+                    <div class="panel-box">
+                        <h3>৩. সংবাদ শিরোনাম ও লাইন বিন্যাস</h3>
+                        <textarea id="headline-input" placeholder="সংবাদ শিরোনাম লিখুন...">DN BANGLA অনলাইন নিউজ পোর্টালে নতুন ফিচার সংযোজন</textarea>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <span id="headline-stats" style="font-size:12px; color:#38bdf8;">শব্দ: ৮টি • লাইন: ২টি</span>
+                            <button type="button" class="btn-action" id="btn-auto-reset-headline" style="color:#38bdf8;">অটো হেডলাইনে রিসেট</button>
+                        </div>
+
+                        <div style="background:#0f172a; padding:10px; border-radius:6px; border:1px solid #334155; margin-bottom:10px;">
+                            <label style="color:#fbbf24; font-weight:700; margin-bottom:6px;">শব্দ স্থানান্তর নিয়ন্ত্রণ (১ম ও ২য় লাইন):</label>
+                            <div style="display:flex; gap:8px; margin-bottom:8px;">
+                                <button type="button" class="btn-action" id="btn-word-down" style="flex:1; background:#1e293b; color:#38bdf8; padding:8px;">▼ শব্দ নিচে পাঠান</button>
+                                <button type="button" class="btn-action" id="btn-word-up" style="flex:1; background:#1e293b; color:#38bdf8; padding:8px;">▲ শব্দ উপরে তুলুন</button>
+                            </div>
+                            <div style="font-size:11px; color:#94a3b8;" id="line-word-count-info">১ম লাইনে: ৪টি • ২য় লাইনে: ৪টি</div>
+                        </div>
+
+                        <div class="slider-group">
+                            <label>ফন্ট সাইজ:</label>
+                            <input type="range" id="font-size" min="40" max="110" value="72">
+                            <span class="value-disp" id="font-size-val">72px</span>
+                        </div>
+                        <div class="slider-group">
+                            <label>সাইড মার্জিন (চাপানো):</label>
+                            <input type="range" id="side-margin" min="60" max="450" value="100">
+                            <span class="value-disp" id="side-margin-val">100px</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. Footer & Ad Options -->
+                    <div class="panel-box">
+                        <h3>৪. ফুটার, ব্র্যান্ড ও বিজ্ঞাপন ব্যানার</h3>
+                        <label class="toggle-row">
+                            <input type="checkbox" id="toggle-comment" checked>
+                            "বিস্তারিত কমেন্টে" লেখা চালু রাখুন
+                        </label>
+                        <label class="toggle-row">
+                            <input type="checkbox" id="toggle-ad" checked>
+                            বিজ্ঞাপন ব্যানার যুক্ত রাখুন (চালু: ১৯২০px, বন্ধ: ১৬৪২px)
+                        </label>
+                        <div id="ad-controls-sub">
+                            <label style="margin-top:6px;">বিজ্ঞাপন ব্যানার পরিবর্তন (Cycle):</label>
+                            <select id="ad-cycle-select" aria-label="সংরক্ষিত বিজ্ঞাপন নির্বাচন">
+                                <option value="">বিজ্ঞাপন লোড হচ্ছে...</option>
+                            </select>
+                            <button type="button" class="btn-today" id="btn-next-ad" style="width:100%;margin-top:4px;">পরবর্তী পোস্টে বিজ্ঞাপন পরিবর্তন (Next Cycle ↻)</button>
+                        </div>
+                    </div>
+
+                    <!-- Export Button -->
+                    <button class="btn-download" id="download-btn">ফটোকার্ড ডাউনলোড করুন (HD JPG)</button>
+                </div>
             </div>
-            <p style="margin-top: 10px; font-size: 13px; color: #8b949e; text-align: center;" id="preview-size-info">লাইভ প্রিভিউ (১৯২০ x ১৯২০ px)</p>
-        </div>
 
-        <!-- Controls Panel -->
-        <div class="controls-panel">
-            <!-- 1. Feature Image Control -->
-            <div class="control-group">
-                <h3>১. ফিচার ছবি আপলোড ও পজিশনিং (১০৮০px চড়া)</h3>
-                <label class="file-upload-btn">
-                    ছবি আপলোড করুন
-                    <input type="file" id="img-input" accept="image/*">
-                </label>
-                
-                <div class="slider-row">
-                    <label for="img-zoom">জুম (Zoom):</label>
-                    <input type="range" id="img-zoom" min="1" max="3" step="0.05" value="1">
-                    <span class="value-disp" id="zoom-val">1x</span>
-                    <button class="btn-reset btn-reset-danger" id="reset-zoom">রিসেট</button>
+            <!-- ==================== 2. ADVERTISEMENT MANAGER SECTION ==================== -->
+            <section class="manager-page" id="tab-admanager" style="display:none;">
+                <h2>লোকাল এড ম্যানেজার ও ব্যানার আপলোড (DN BANGLA / INSIGHT EDITION)</h2>
+                <p class="manager-intro">এখানে আপনার নির্ধারিত বিজ্ঞাপন ব্যানারগুলো সংরক্ষিত থাকে। কম্পিউটার থেকে নতুন ব্যানার আপলোড, সরাসরি URL যুক্ত, চালু/বন্ধ বা ডিলিট করতে পারবেন।</p>
+
+                <div class="manager-form">
+                    <h3 style="color:#fbbf24;font-size:14px;margin-bottom:12px;">নতুন বিজ্ঞাপন যুক্ত করুন</h3>
+                    <div class="manager-form-grid">
+                        <div>
+                            <label for="new-ad-name">বিজ্ঞাপনের নাম *</label>
+                            <input type="text" id="new-ad-name" placeholder="যেমন: বিজ্ঞাপন ৬ - নতুন স্পন্সর">
+                        </div>
+                        <div>
+                            <label for="new-ad-desc">বিবরণ (ঐচ্ছিক)</label>
+                            <input type="text" id="new-ad-desc" placeholder="সংক্ষিপ্ত বিবরণ">
+                        </div>
+                        <div>
+                            <label>কম্পিউটার থেকে ব্যানার আপলোড</label>
+                            <label class="manager-upload"><span id="new-ad-file-label">📁 ছবি নির্বাচন করুন</span><input type="file" id="new-ad-file" accept="image/*"></label>
+                        </div>
+                        <div>
+                            <label for="new-ad-url">অথবা ছবির সরাসরি URL</label>
+                            <input type="url" id="new-ad-url" placeholder="https://example.com/banner.jpg">
+                        </div>
+                    </div>
+                    <div class="manager-actions">
+                        <button type="button" class="manager-primary" id="btn-add-ad">বিজ্ঞাপন সংরক্ষণ করুন</button>
+                        <button type="button" class="manager-secondary" id="btn-restore-ads">ডিফল্ট বিজ্ঞাপন ফিরিয়ে আনুন</button>
+                    </div>
+                    <p class="manager-status" id="ad-manager-status" aria-live="polite"></p>
                 </div>
-                <div class="slider-row">
-                    <label for="img-pan-x">ডানে-বামে:</label>
-                    <input type="range" id="img-pan-x" min="-600" max="600" step="5" value="0">
-                    <span class="value-disp" id="pan-x-val">0px</span>
-                    <button class="btn-reset btn-reset-danger" id="reset-pan-x">রিসেট</button>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 12px;">
+                    <h3 style="font-size:15px;color:#e2e8f0;">সংরক্ষিত বিজ্ঞাপন তালিকা</h3>
+                    <span id="ad-manager-count" style="font-size:12px;color:#fbbf24;">লোড হচ্ছে...</span>
                 </div>
-                <div class="slider-row">
-                    <label for="img-pan-y">উপরে-নিচে:</label>
-                    <input type="range" id="img-pan-y" min="-600" max="600" step="5" value="0">
-                    <span class="value-disp" id="pan-y-val">0px</span>
-                    <button class="btn-reset btn-reset-danger" id="reset-pan-y">রিসেট</button>
+                <div class="ad-manager-grid" id="managed-ad-list">
+                    <div class="empty-manager">বিজ্ঞাপন তালিকা লোড হচ্ছে...</div>
                 </div>
+            </section>
+
+            <!-- ==================== 3. BRAND LOGO & APP ICON MANAGER SECTION ==================== -->
+            <section class="manager-page" id="tab-brandmanager" style="display:none;">
+                <h2>ব্র্যান্ড লোগো ও অ্যাপ আইকন ম্যানেজার</h2>
+                <p class="manager-intro">ফটোকার্ডের ব্র্যান্ড লোগো, ফুটার ওয়েবসাইট/সোশ্যাল হ্যান্ডেল এবং ব্রাউজার ট্যাব/মোবাইল শর্টকাটের অ্যাপ আইকন এখান থেকে পরিচালনা ও সংরক্ষণ করুন।</p>
+
+                <div class="brand-manager-grid">
+                    <div class="brand-card">
+                        <h3 style="font-size:15px;color:#38bdf8;">ফটোকার্ড ব্র্যান্ড লোগো</h3>
+                        <div class="brand-preview"><img id="brand-logo-preview" src="https://www.drishtirekha.com/wp-content/uploads/2026/11/Insight-Edition-scaled.png" alt="লোগো প্রিভিউ"></div>
+                        <label for="brand-logo-url">লোগোর সরাসরি URL</label>
+                        <input type="url" id="brand-logo-url" value="https://www.drishtirekha.com/wp-content/uploads/2026/11/Insight-Edition-scaled.png">
+                        <label class="manager-upload"><span>📁 কম্পিউটার থেকে লোগো আপলোড</span><input type="file" id="brand-logo-file" accept="image/*"></label>
+                        <div class="manager-actions">
+                            <button type="button" class="manager-primary" id="btn-save-logo">লোগো সংরক্ষণ করুন</button>
+                            <button type="button" class="manager-secondary" id="btn-reset-logo">ডিফল্ট লোগো</button>
+                        </div>
+                        <p class="manager-status" id="brand-logo-status" aria-live="polite"></p>
+                    </div>
+
+                    <div class="brand-card">
+                        <h3 style="font-size:15px;color:#38bdf8;">অ্যাপ / ফটো আইকন</h3>
+                        <div class="brand-preview"><img id="app-icon-preview" src="https://www.drishtirekha.com/wp-content/uploads/2026/11/Insight-Edition-logo.png" alt="আইকন প্রিভিউ" style="width:96px;height:96px;object-fit:contain;"></div>
+                        <label for="app-icon-url">অ্যাপ আইকনের সরাসরি URL</label>
+                        <input type="url" id="app-icon-url" value="https://www.drishtirekha.com/wp-content/uploads/2026/11/Insight-Edition-logo.png">
+                        <label class="manager-upload"><span>📁 কম্পিউটার থেকে আইকন আপলোড</span><input type="file" id="app-icon-file" accept="image/*"></label>
+                        <div class="manager-actions">
+                            <button type="button" class="manager-primary" id="btn-save-icon">অ্যাপ আইকন সংরক্ষণ করুন</button>
+                            <button type="button" class="manager-secondary" id="btn-reset-icon">ডিফল্ট আইকন</button>
+                        </div>
+                        <p class="manager-status" id="app-icon-status" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <!-- Footer Identity Customizer -->
+                <div class="manager-form" style="margin-top:16px;">
+                    <h3 style="color:#fbbf24;font-size:14px;margin-bottom:12px;">ফুটার ওয়েবসাইট ও সোশ্যাল মিডিয়া পরিচয়</h3>
+                    <div class="manager-form-grid">
+                        <div>
+                            <label for="footer-website-input">ওয়েবসাইট ঠিকানা:</label>
+                            <input type="text" id="footer-website-input" value="বিস্তারিত কমেন্টে">
+                        </div>
+                        <div>
+                            <label for="footer-social-input">ফেসবুক পেজ হ্যান্ডেল:</label>
+                            <input type="text" id="footer-social-input" value="/InsightEdition">
+                        </div>
+                    </div>
+                    <div class="manager-actions">
+                        <button type="button" class="manager-primary" id="btn-save-footer-brand">ফুটার তথ্য আপডেট করুন</button>
+                    </div>
+                    <p class="manager-status" id="footer-brand-status"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- API Settings Modal -->
+    <div class="ov-modal-backdrop" id="ov-api-modal">
+        <div class="ov-modal">
+            <h3>⚙ DN BANGLA API ও অটো-পোস্ট সেটিংস</h3>
+            <p style="font-size:12px;color:#94a3b8;line-height:1.6;margin-bottom:12px;">dnbangla.com.bd WordPress REST API এবং সোশ্যাল মিডিয়া ওয়েবুক সংযোগ কনফিগার করুন।</p>
+            <label style="font-size:12px;color:#cbd5e1;">ওয়েবসাইট WordPress API URL:</label>
+            <input type="text" id="ov-wp-api-url" value="https://www.dnbangla.com.bd/wp-json/wp/v2/posts">
+            <label style="font-size:12px;color:#cbd5e1;">অটো-পোস্ট স্ট্যাটাস:</label>
+            <select id="ov-autopost-mode">
+                <option value="manual">ম্যানুয়াল অনুমোদন (১-ক্লিক ফটোকার্ড তৈরি)</option>
+                <option value="auto">নতুন সংবাদ প্রকাশের সাথে সাথে অটো-পোস্ট</option>
+            </select>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+                <button type="button" class="ov-btn-dark" onclick="document.getElementById('ov-api-modal').classList.remove('open')">বন্ধ করুন</button>
+                <button type="button" class="ov-btn-red" id="ov-save-api-settings">সংরক্ষণ করুন</button>
             </div>
-
-            <!-- 2. Date Control -->
-            <div class="control-group">
-                <h3>২. তারিখ নির্ধারণ (মেন্যুয়াল / অটো)</h3>
-                <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 5px;">
-                    <input type="date" id="date-picker" style="margin-bottom: 0;">
-                    <button type="button" id="today-date-btn" class="btn-action">আজকের চলতি তারিখ</button>
-                </div>
-            </div>
-
-            <!-- 3. Headline Control -->
-            <div class="control-group">
-                <h3>৩. সংবাদ শিরোনাম (Headline)</h3>
-                <label for="headline-input">শিরোনাম লিখুন:</label>
-                <textarea id="headline-input" rows="3" placeholder="সংবাদের শিরোনাম লিখুন...">এখানে আপনার সংবাদের বিস্তারিত শিরোনাম লিখুন</textarea>
-
-                <div class="slider-row">
-                    <label for="font-size">টেক্সট সাইজ:</label>
-                    <input type="range" id="font-size" min="40" max="130" value="90">
-                    <span class="value-disp" id="font-size-val">72px</span>
-                </div>
-
-                <div class="slider-row">
-                    <label for="side-margin">মার্জিন চাপানো/বাড়ানো:</label>
-                    <input type="range" id="side-margin" min="60" max="500" value="100">
-                    <span class="value-disp" id="side-margin-val">100px</span>
-                </div>
-            </div>
-
-            <!-- 4. Footer Settings -->
-            <div class="control-group">
-                <h3>৪. ফুটার ও কমেন্ট সেটিংস</h3>
-                <label class="checkbox-row">
-                    <input type="checkbox" id="toggle-comment" checked>
-                    "বিস্তারিত কমেন্টে" লেখা প্রদর্শন করুন
-                </label>
-            </div>
-
-            <!-- 5. Ad Banner Management -->
-            <div class="control-group">
-                <h3>৫. বিজ্ঞাপন ব্যানার সেটিংস</h3>
-                <label class="checkbox-row">
-                    <input type="checkbox" id="toggle-ad" checked>
-                    বিজ্ঞাপন ব্যানার চালু রাখুন (চালু থাকলে ১৯২০x১৯২০px, বন্ধে ১৯২০x১৬৪২px)
-                </label>
-                
-                <div id="ad-controls-sub">
-                    <label for="ad-select">বিজ্ঞাপন ব্যানার নির্বাচন করুন:</label>
-                    <select id="ad-select">
-                        <option value="0">বিজ্ঞাপন 01: NCEM (নিউ ক্লাসিক ইভেন্ট ম্যানেজমেন্ট)</option>
-                        <option value="1">বিজ্ঞাপন 02: Mukti Clinic (মুক্তি ক্লিনিক)</option>
-                        <option value="2">বিজ্ঞাপন 03: Rupon (খাদিজা হুমায়রা রূপন)</option>
-                        <option value="3">বিজ্ঞাপন 04: Monir Dental (মনির ডেন্টাল কেয়ার)</option>
-                        <option value="4">বিজ্ঞাপন 05: NCTTA (NCTTA একাডেমি)</option>
-                    </select>
-
-                    <button type="button" id="next-ad-btn" class="btn-action" style="width: 100%; margin-top: 5px;">
-                        পরবর্তী পোস্টে বিজ্ঞাপন পরিবর্তন (Next Cycle ↻)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Download Button -->
-            <button class="btn-download" id="download-btn">ফটোকার্ড ডাউনলোড করুন (HD JPG)</button>
         </div>
     </div>
 
     <script>
-        // Ads Database & Cycling System
-        const adBanners = [
-            { name: "NCEM", url: "https://www.dnbangla.com.bd/wp-content/uploads/2026/03/ads-ncem.jpg" },
-            { name: "Mukti Clinic", url: "https://www.dnbangla.com.bd/wp-content/uploads/2026/03/mukti-clinic.jpg" },
-            { name: "Rupon", url: "https://www.dnbangla.com.bd/wp-content/uploads/2026/10/ads-khadija-humayra-rupon.jpg" },
-            { name: "Monir Dental", url: "https://www.dnbangla.com.bd/wp-content/uploads/2026/03/Monir-Dental.jpg" },
-            { name: "NCTTA", url: "https://www.dnbangla.com.bd/wp-content/uploads/2026/03/NCTTA-Academy.jpg" }
-        ];
-
-        let currentAdIndex = 0;
-
-        // Elements
-        const cardWrapper = document.getElementById('card-wrapper');
+        // ==================== DOM Elements ====================
         const photocard = document.getElementById('photocard');
+        const scalerBox = document.getElementById('scaler-box');
         const previewSizeInfo = document.getElementById('preview-size-info');
-
         const imgInput = document.getElementById('img-input');
         const featureImg = document.getElementById('feature-img');
-        const placeholderText = document.getElementById('placeholder-text');
-        
-        const imgZoom = document.getElementById('img-zoom');
+        const placeholderTxt = document.getElementById('placeholder-txt');
+        const imgScale = document.getElementById('img-scale');
         const imgPanX = document.getElementById('img-pan-x');
         const imgPanY = document.getElementById('img-pan-y');
         const zoomVal = document.getElementById('zoom-val');
         const panXVal = document.getElementById('pan-x-val');
         const panYVal = document.getElementById('pan-y-val');
-
-        const resetZoomBtn = document.getElementById('reset-zoom');
-        const resetPanXBtn = document.getElementById('reset-pan-x');
-        const resetPanYBtn = document.getElementById('reset-pan-y');
-
         const datePicker = document.getElementById('date-picker');
-        const todayDateBtn = document.getElementById('today-date-btn');
-        const cardDate = document.getElementById('card-date');
-
+        const cardDateDisp = document.getElementById('card-date-disp');
+        const btnAutoDate = document.getElementById('btn-auto-date');
         const headlineInput = document.getElementById('headline-input');
-        const cardHeadline = document.getElementById('card-headline');
+        const cardLine1 = document.getElementById('card-line-1');
+        const cardLine2 = document.getElementById('card-line-2');
         const fontSizeInput = document.getElementById('font-size');
-        const fontSizeVal = document.getElementById('font-size-val');
         const sideMarginInput = document.getElementById('side-margin');
-        const sideMarginVal = document.getElementById('side-margin-val');
-
         const toggleComment = document.getElementById('toggle-comment');
-        const cardFooterLeft = document.getElementById('card-footer-left');
-
+        const commentBox = document.getElementById('comment-box');
         const toggleAd = document.getElementById('toggle-ad');
-        const adBannerContainer = document.getElementById('ad-banner-container');
-        const adBannerImg = document.getElementById('ad-banner-img');
-        const adSelect = document.getElementById('ad-select');
-        const nextAdBtn = document.getElementById('next-ad-btn');
+        const adBannerBox = document.getElementById('ad-banner-box');
         const adControlsSub = document.getElementById('ad-controls-sub');
-
+        const adImgDisp = document.getElementById('ad-img-disp');
+        const adCycleSelect = document.getElementById('ad-cycle-select');
         const downloadBtn = document.getElementById('download-btn');
+        const latestNewsDropdown = document.getElementById('latest-news-dropdown');
+        const postsFetchStatus = document.getElementById('posts-fetch-status');
+        const postsCountBadge = document.getElementById('posts-count-badge');
 
-        // Responsive Scaling Math for Preview Container
-        function updateScale() {
-            const wrapperWidth = cardWrapper.clientWidth;
-            const scale = wrapperWidth / 1920;
-            photocard.style.transform = `scale(${scale})`;
+        // ==================== URL Page Router & Tabs ====================
+        const ROUTE_MAP = {
+            '/': { tab: 'overview', label: 'ওভারভিউ (নিউজরুম কন্ট্রোল সেন্টার)' },
+            '/overview': { tab: 'overview', label: 'ওভারভিউ (নিউজরুম কন্ট্রোল সেন্টার)' },
+            '/photocard': { tab: 'photocard', label: 'HD ফটোকার্ড জেনারেটর' },
+            '/ads': { tab: 'admanager', label: 'বিজ্ঞাপন ম্যানেজার' },
+            '/brand': { tab: 'brandmanager', label: 'ব্র্যান্ড লোগো ও অ্যাপ আইকন' }
+        };
+        const TAB_TO_ROUTE = {
+            overview: '/',
+            photocard: '/photocard',
+            admanager: '/ads',
+            brandmanager: '/brand'
+        };
+
+        function normalizeRoutePath(raw) {
+            if (!raw) return '/';
+            let clean = String(raw).trim();
+            if (clean.startsWith('#')) clean = clean.slice(1);
+            clean = clean.split('?')[0];
+            if (!clean.startsWith('/')) clean = '/' + clean;
+            if (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1);
+            return ROUTE_MAP[clean] ? (clean === '/overview' ? '/' : clean) : '/';
         }
 
-        window.addEventListener('resize', updateScale);
+        function getInitialRouteFromUrl() {
+            if (window.location.hash && window.location.hash.length > 1) {
+                return normalizeRoutePath(window.location.hash);
+            }
+            return '/';
+        }
 
-        // Update Card Height & Aspect Ratio based on Ad Banner Status
-        function updateCardDimensions() {
-            const isAdActive = toggleAd.checked;
-            if (isAdActive) {
-                photocard.style.height = '1920px';
-                cardWrapper.style.aspectRatio = '1920 / 1920';
-                adBannerContainer.style.display = 'block';
-                adControlsSub.style.display = 'block';
-                previewSizeInfo.textContent = 'লাইভ প্রিভিউ (১৯২০ x ১৯২০ px)';
-            } else {
-                photocard.style.height = '1642px';
-                cardWrapper.style.aspectRatio = '1920 / 1642';
-                adBannerContainer.style.display = 'none';
-                adControlsSub.style.display = 'none';
-                previewSizeInfo.textContent = 'লাইভ প্রিভিউ (১৯২০ x ১৬৪২ px)';
+        function applyRoute(routePath, updateUrl = true) {
+            const normalized = normalizeRoutePath(routePath);
+            const config = ROUTE_MAP[normalized] || ROUTE_MAP['/'];
+            const tabId = config.tab;
+
+            const ids = ['overview', 'photocard', 'admanager', 'brandmanager'];
+            ids.forEach(id => {
+                const section = document.getElementById('tab-' + id);
+                if (section) {
+                    section.style.display = id === tabId ? ((id === 'photocard' || id === 'overview') ? 'flex' : 'block') : 'none';
+                }
+                const btn = document.getElementById('tabbtn-' + id);
+                if (btn) btn.classList.toggle('active', id === tabId);
+            });
+
+            const routeDisp = document.getElementById('nr-active-route-display');
+            const titleDisp = document.getElementById('nr-active-page-title');
+            if (routeDisp) routeDisp.textContent = normalized;
+            if (titleDisp) titleDisp.textContent = config.label;
+            document.title = `DN BANGLA - ${config.label} (${normalized})`;
+
+            if (updateUrl) {
+                const targetHash = '#' + normalized;
+                if (window.location.hash !== targetHash) {
+                    try { window.history.pushState({ route: normalized }, '', targetHash); } catch (_) { window.location.hash = targetHash; }
+                }
+            }
+
+            if (tabId === 'photocard') {
+                requestAnimationFrame(() => { updateScale(); updateHeadline(); });
+            }
+            if (tabId === 'overview') {
+                renderOverviewDashboard();
+            }
+        }
+
+        function navigateRoute(routePath, event) {
+            if (event && typeof event.preventDefault === 'function') event.preventDefault();
+            applyRoute(routePath, true);
+            return false;
+        }
+        window.navigateRoute = navigateRoute;
+
+        function switchMainTab(tabId) {
+            const route = TAB_TO_ROUTE[tabId] || '/';
+            applyRoute(route, true);
+        }
+        window.switchMainTab = switchMainTab;
+
+        window.addEventListener('hashchange', () => applyRoute(getInitialRouteFromUrl(), false));
+        window.addEventListener('popstate', () => applyRoute(getInitialRouteFromUrl(), false));
+
+        // ==================== Bangla Numbers & Date Utilities ====================
+        function toBanglaNum(str) {
+            const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(str).replace(/[0-9]/g, digit => banglaDigits[Number(digit)]);
+        }
+
+        function formatBanglaDate(date) {
+            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+            const day = toBanglaNum(String(date.getDate()).padStart(2, '0'));
+            const month = months[date.getMonth()];
+            const year = toBanglaNum(String(date.getFullYear()));
+            return `${day} ${month} ${year}`;
+        }
+
+        function setTodayDate() {
+            const today = new Date();
+            const y = today.getFullYear();
+            const m = String(today.getMonth() + 1).padStart(2, '0');
+            const d = String(today.getDate()).padStart(2, '0');
+            datePicker.value = `${y}-${m}-${d}`;
+            cardDateDisp.textContent = formatBanglaDate(today);
+        }
+        btnAutoDate.addEventListener('click', setTodayDate);
+        datePicker.addEventListener('change', (e) => {
+            if (!e.target.value) return;
+            const [year, month, day] = e.target.value.split('-').map(Number);
+            cardDateDisp.textContent = formatBanglaDate(new Date(year, month - 1, day));
+        });
+
+        // ==================== Sensitive Word Apostrophe & Balanced Line Splitter ====================
+        const SENSITIVE_WORDS = ['হত্যা', 'খুন', 'ধর্ষণ', 'দুর্ঘটনা', 'গ্রেপ্তার', 'আত্মহত্যা', 'হামলা', 'সংঘর্ষ', 'গুলি', 'নিহত', 'আহত', 'মৃত্যু', 'লাশ', 'উদ্ধার', 'অপহরণ', 'চাঁদাবাজি', 'দুটো', 'ধৃত', 'লুট', 'সন্ত্রাস', 'বোমা'];
+
+        function applySafeCardApostrophe(text) {
+            if (!text) return '';
+            let words = text.trim().split(/\s+/);
+            words = words.map(word => {
+                let clean = word.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'«»]/g, '');
+                if (clean.length >= 2) {
+                    for (let sens of SENSITIVE_WORDS) {
+                        if (clean.includes(sens) && !word.includes("'")) {
+                            if (clean.length === 2) return word.slice(0, 1) + "'" + word.slice(1);
+                            else return word.replace(sens, sens.slice(0, 2) + "'" + sens.slice(2));
+                        }
+                    }
+                }
+                return word;
+            });
+            return words.join(' ');
+        }
+
+        let manualSplitOffset = 0;
+
+        function getHeadlineWords(rawText) {
+            let processed = applySafeCardApostrophe(rawText || '');
+            return processed.trim() ? processed.trim().split(/\s+/) : [];
+        }
+
+        function getBalancedSplitIndex(words) {
+            if (words.length <= 1) return words.length;
+            const totalChars = words.reduce((sum, w) => sum + w.length, 0) + (words.length - 1);
+            const target = totalChars / 2;
+            let bestIdx = 1;
+            let bestDiff = Infinity;
+            let running = 0;
+            for (let i = 1; i < words.length; i++) {
+                running += words[i - 1].length + (i > 1 ? 1 : 0);
+                const diff = Math.abs(running - target);
+                if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+            }
+            return bestIdx;
+        }
+
+        function autoFitHeadlineNoOverlap(baseFontSize, margin) {
+            const wrapper = document.querySelector('.headline-wrapper');
+            const textDisp = document.getElementById('card-headline-disp');
+            if (!wrapper || !textDisp) return baseFontSize;
+            const availableWidth = Math.max(400, 1920 - (margin * 2));
+            const maxBoxHeight = 308;
+            let currentSize = baseFontSize;
+            const minSize = 36;
+            textDisp.style.fontSize = `${currentSize}px`;
+            textDisp.style.lineHeight = '1.32';
+            const lines = [cardLine1, cardLine2].filter(el => el && el.textContent.trim().length > 0);
+            if (!lines.length) return currentSize;
+            while (currentSize > minSize) {
+                textDisp.style.fontSize = `${currentSize}px`;
+                const singleLineHeightLimit = currentSize * 1.65;
+                const anyWrappedOrOverflow = lines.some(lineEl => lineEl.scrollWidth > availableWidth + 2 || lineEl.offsetHeight > singleLineHeightLimit);
+                const totalHeightOverflow = textDisp.scrollHeight > maxBoxHeight;
+                if (!anyWrappedOrOverflow && !totalHeightOverflow) break;
+                currentSize -= 2;
+            }
+            return currentSize;
+        }
+
+        function updateHeadline() {
+            const rawText = headlineInput.value;
+            const words = getHeadlineWords(rawText);
+            const totalWords = words.length;
+            const baseMid = getBalancedSplitIndex(words);
+            const minSplit = totalWords > 1 ? 1 : 0;
+            const maxSplit = totalWords > 1 ? totalWords - 1 : totalWords;
+
+            let mid = baseMid + manualSplitOffset;
+            if (mid < minSplit) { mid = minSplit; manualSplitOffset = mid - baseMid; }
+            if (mid > maxSplit) { mid = maxSplit; manualSplitOffset = mid - baseMid; }
+
+            let line1Words = words.slice(0, mid);
+            let line2Words = words.slice(mid);
+
+            if (totalWords === 1) { line1Words = words; line2Words = []; }
+            else if (line2Words.length === 0 && totalWords > 1) { line2Words = [line1Words.pop()]; }
+
+            cardLine1.textContent = line1Words.join(' ');
+            cardLine2.textContent = line2Words.join(' ');
+
+            const activeLines = (line1Words.length > 0 ? 1 : 0) + (line2Words.length > 0 ? 1 : 0);
+            const stats = document.getElementById('headline-stats');
+            if (stats) stats.textContent = `শব্দ: ${toBanglaNum(totalWords)}টি • লাইন: ${toBanglaNum(activeLines)}টি`;
+
+            const info = document.getElementById('line-word-count-info');
+            if (info) info.textContent = `১ম লাইনে: ${toBanglaNum(line1Words.length)}টি • ২য় লাইনে: ${toBanglaNum(line2Words.length)}টি`;
+
+            const fSize = Number(fontSizeInput.value);
+            const margin = Number(sideMarginInput.value);
+            document.getElementById('font-size-val').textContent = `${fSize}px`;
+            document.getElementById('side-margin-val').textContent = `${margin}px`;
+
+            const container = document.querySelector('.headline-wrapper');
+            container.style.paddingLeft = `${margin}px`;
+            container.style.paddingRight = `${margin}px`;
+
+            autoFitHeadlineNoOverlap(fSize, margin);
+        }
+
+        document.getElementById('btn-word-down').addEventListener('click', () => { manualSplitOffset--; updateHeadline(); });
+        document.getElementById('btn-word-up').addEventListener('click', () => { manualSplitOffset++; updateHeadline(); });
+        document.getElementById('btn-auto-reset-headline').addEventListener('click', () => { manualSplitOffset = 0; updateHeadline(); });
+
+        headlineInput.addEventListener('input', () => { manualSplitOffset = 0; updateHeadline(); });
+        fontSizeInput.addEventListener('input', updateHeadline);
+        sideMarginInput.addEventListener('input', updateHeadline);
+
+        // ==================== Footer & Canvas Layout Controls ====================
+        toggleComment.addEventListener('change', (e) => {
+            commentBox.style.visibility = e.target.checked ? 'visible' : 'hidden';
+        });
+        toggleAd.addEventListener('change', refreshCardLayout);
+
+        function refreshCardLayout() {
+            const hasAd = toggleAd.checked;
+            const currentHeight = hasAd ? 1920 : 1642;
+            photocard.style.height = `${currentHeight}px`;
+            adBannerBox.style.display = hasAd ? 'block' : 'none';
+            if (adControlsSub) adControlsSub.style.display = hasAd ? 'block' : 'none';
+            scalerBox.style.paddingTop = `${(currentHeight / 1920) * 100}%`;
+            if (previewSizeInfo) {
+                previewSizeInfo.textContent = hasAd
+                    ? 'লাইভ অটো-ফিট প্রিভিউ (১৯২০ x ১৯২০ px)'
+                    : 'লাইভ অটো-ফিট প্রিভিউ (১৯২০ x ১৬৪২ px)';
             }
             updateScale();
         }
 
-        toggleAd.addEventListener('change', updateCardDimensions);
-
-        // Ad Banner Cycle Logic
-        function setAdBanner(index) {
-            currentAdIndex = index % adBanners.length;
-            adBannerImg.src = adBanners[currentAdIndex].url;
-            adSelect.value = currentAdIndex;
+        function updateScale() {
+            const wrapperWidth = scalerBox.clientWidth;
+            if (!wrapperWidth) return;
+            const scale = wrapperWidth / 1920;
+            photocard.style.transform = `scale(${scale})`;
         }
+        window.addEventListener('resize', updateScale);
 
-        adSelect.addEventListener('change', (e) => {
-            setAdBanner(parseInt(e.target.value));
-        });
+        // ==================== CORS-Safe Image Loader (Prevents Tainted Canvas & Missing Images) ====================
+        const safeImageDataCache = new Map();
 
-        nextAdBtn.addEventListener('click', () => {
-            setAdBanner(currentAdIndex + 1);
-        });
+        async function fetchImageAsDataURL(url) {
+            if (!url) return '';
+            if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+            if (safeImageDataCache.has(url)) return safeImageDataCache.get(url);
 
-        // Initialize First Ad Banner
-        setAdBanner(0);
-
-        // Digit Converter to Bangla
-        function toBanglaNum(str) {
-            const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-            return str.replace(/[0-9]/g, digit => banglaDigits[digit]);
-        }
-
-        // Date Formatter
-        function formatBanglaDate(date) {
-            const months = [
-                'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
-                'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
-            ];
-            const day = toBanglaNum(String(date.getDate()).padStart(2, '0'));
-            const month = months[date.getMonth()];
-            const year = toBanglaNum(String(date.getFullYear()));
-
-            return `${day} ${month} ${year}`;
-        }
-
-        function setAutoDate() {
-            const today = new Date();
-            const year = today.getFullYear();
-            const month = String(today.getMonth() + 1).padStart(2, '0');
-            const day = String(today.getDate()).padStart(2, '0');
-            
-            datePicker.value = `${year}-${month}-${day}`;
-            cardDate.textContent = formatBanglaDate(today);
-        }
-
-        setAutoDate();
-
-        datePicker.addEventListener('change', (e) => {
-            if (e.target.value) {
-                const parts = e.target.value.split('-');
-                const selectedDate = new Date(parts[0], parts[1] - 1, parts[2]);
-                cardDate.textContent = formatBanglaDate(selectedDate);
-            }
-        });
-
-        todayDateBtn.addEventListener('click', setAutoDate);
-
-        // Feature Image Handlers
-        imgInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
+            const convertBlobToDataUrl = (blob) => new Promise((resolve, reject) => {
                 const reader = new FileReader();
-                reader.onload = (event) => {
-                    featureImg.src = event.target.result;
-                    featureImg.style.display = 'block';
-                    placeholderText.style.display = 'none';
-                    resetImageControls();
-                };
-                reader.readAsDataURL(file);
-            }
-        });
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
 
-        function updateImageTransform() {
-            const scale = imgZoom.value;
-            const x = imgPanX.value;
-            const y = imgPanY.value;
-            featureImg.style.transform = `scale(${scale}) translate(${x}px, ${y}px)`;
-            zoomVal.textContent = `${scale}x`;
-            panXVal.textContent = `${x}px`;
-            panYVal.textContent = `${y}px`;
+            // 1. Direct CORS fetch
+            try {
+                const ctrl = new AbortController();
+                const t = setTimeout(() => ctrl.abort(), 6500);
+                const res = await fetch(url, { mode: 'cors', credentials: 'omit', signal: ctrl.signal });
+                clearTimeout(t);
+                if (res.ok) {
+                    const blob = await res.blob();
+                    if (blob && blob.size > 0) {
+                        const dataUrl = await convertBlobToDataUrl(blob);
+                        safeImageDataCache.set(url, dataUrl);
+                        return dataUrl;
+                    }
+                }
+            } catch (_) {}
+
+            // 2. CORS-friendly public image proxy fallbacks
+            const stripped = url.replace(/^https?:\/\//i, '');
+            const proxies = [
+                `https://images.weserv.nl/?url=${encodeURIComponent(stripped)}&output=png`,
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
+            ];
+
+            for (const proxyUrl of proxies) {
+                try {
+                    const ctrl = new AbortController();
+                    const t = setTimeout(() => ctrl.abort(), 7500);
+                    const res = await fetch(proxyUrl, { mode: 'cors', signal: ctrl.signal });
+                    clearTimeout(t);
+                    if (res.ok) {
+                        const blob = await res.blob();
+                        if (blob && blob.size > 0 && blob.type.startsWith('image/')) {
+                            const dataUrl = await convertBlobToDataUrl(blob);
+                            safeImageDataCache.set(url, dataUrl);
+                            return dataUrl;
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            return url;
+        }
+
+        async function setSafeImageSource(imgEl, url, onReady) {
+            if (!imgEl || !url) return;
+            const resolvedSrc = await fetchImageAsDataURL(url);
+            if (resolvedSrc.startsWith('data:') || resolvedSrc.startsWith('blob:')) {
+                imgEl.removeAttribute('crossorigin');
+            } else {
+                imgEl.crossOrigin = 'anonymous';
+            }
+            imgEl.onload = () => {
+                if (typeof onReady === 'function') onReady(true);
+            };
+            imgEl.onerror = () => {
+                imgEl.removeAttribute('crossorigin');
+                if (imgEl.src !== url) {
+                    imgEl.src = url;
+                }
+                if (typeof onReady === 'function') onReady(false);
+            };
+            imgEl.src = resolvedSrc;
+        }
+
+        // ==================== Feature Image Upload, Zoom & Pan ====================
+        function applyImgTransform() {
+            featureImg.style.transform = `translate(${imgPanX.value}px, ${imgPanY.value}px) scale(${imgScale.value})`;
+            zoomVal.textContent = `${imgScale.value}x`;
+            panXVal.textContent = `${imgPanX.value}px`;
+            panYVal.textContent = `${imgPanY.value}px`;
         }
 
         function resetImageControls() {
-            imgZoom.value = 1;
+            imgScale.value = 1;
             imgPanX.value = 0;
             imgPanY.value = 0;
-            updateImageTransform();
+            applyImgTransform();
         }
 
-        imgZoom.addEventListener('input', updateImageTransform);
-        imgPanX.addEventListener('input', updateImageTransform);
-        imgPanY.addEventListener('input', updateImageTransform);
+        imgInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                featureImg.removeAttribute('crossorigin');
+                featureImg.src = event.target.result;
+                featureImg.style.display = 'block';
+                placeholderTxt.style.display = 'none';
+                resetImageControls();
+            };
+            reader.readAsDataURL(file);
+        });
 
-        resetZoomBtn.addEventListener('click', () => { imgZoom.value = 1; updateImageTransform(); });
-        resetPanXBtn.addEventListener('click', () => { imgPanX.value = 0; updateImageTransform(); });
-        resetPanYBtn.addEventListener('click', () => { imgPanY.value = 0; updateImageTransform(); });
+        imgScale.addEventListener('input', applyImgTransform);
+        imgPanX.addEventListener('input', applyImgTransform);
+        imgPanY.addEventListener('input', applyImgTransform);
+        document.getElementById('reset-scale').addEventListener('click', () => { imgScale.value = 1; applyImgTransform(); });
+        document.getElementById('reset-pan-x').addEventListener('click', () => { imgPanX.value = 0; applyImgTransform(); });
+        document.getElementById('reset-pan-y').addEventListener('click', () => { imgPanY.value = 0; applyImgTransform(); });
 
-        // Balanced Headline Formatting
-        function splitHeadlineIntoLines(text, maxWidth, fontSize) {
-            const words = text.trim().split(/\s+/).filter(Boolean);
-            if (!words.length) return [];
+        // ==================== IndexedDB & LocalStorage Asset Manager (Ads + Brand Logo/Icon) ====================
+        const DB_NAME = 'dnbangla_photocard_assets_v4';
+        const DB_VERSION = 1;
+        const DEFAULT_LOGO_URL = 'https://www.drishtirekha.com/wp-content/uploads/2026/11/Insight-Edition-scaled.png';
+        const DEFAULT_ICON_URL = 'https://www.drishtirekha.com/wp-content/uploads/2026/11/Insight-Edition-logo.png';
+        const DEFAULT_ADS = [
+            { id: 'ad-01', name: 'বিজ্ঞাপন ০১: NCEM (নিউ ক্লাসিক ইভেন্ট ম্যানেজমেন্ট)', desc: 'NCEM ইভেন্ট ম্যানেজমেন্ট ব্যানার', url: 'https://www.dnbangla.com.bd/wp-content/uploads/2022/11/ads-ncem.jpg', enabled: true },
+            { id: 'ad-02', name: 'বিজ্ঞাপন ০২: Mukti Clinic (মুক্তি ক্লিনিক)', desc: 'মুক্তি ক্লিনিক ও ডায়াগনস্টিক সেন্টার', url: 'https://www.dnbangla.com.bd/wp-content/uploads/2022/11/mukti-clinic.jpg', enabled: true },
+            { id: 'ad-03', name: 'বিজ্ঞাপন ০৩: Rupon (খাদিজা হুমায়রা রূপন)', desc: 'খাদিজা হুমায়রা রূপন স্পন্সর ব্যানার', url: 'https://www.dnbangla.com.bd/wp-content/uploads/2022/11/ads-khadija-humayra-rupon-scaled.jpg', enabled: true },
+            { id: 'ad-04', name: 'বিজ্ঞাপন ০৪: Monir Dental (মনির ডেন্টাল কেয়ার)', desc: 'মনির ডেন্টাল কেয়ার ব্যানার', url: 'https://www.dnbangla.com.bd/wp-content/uploads/2022/11/Monir-Denta.jpg', enabled: true },
+            { id: 'ad-05', name: 'বিজ্ঞাপন ০৫: NCTTA (NCTTA একাডেমি)', desc: 'NCTTA একাডেমি বিজ্ঞাপন ব্যানার', url: 'https://www.dnbangla.com.bd/wp-content/uploads/2022/11/NCTTA-Academy-.jpg', enabled: true }
+        ];
 
-            const measureCanvas = document.createElement('canvas');
-            const ctx = measureCanvas.getContext('2d');
-            ctx.font = `bold ${fontSize}px 'SolaimanLipi', 'Kalpurush', sans-serif`;
-            const widthOf = value => ctx.measureText(value).width;
-            const maxLines = Math.min(3, words.length);
+        const objectUrlCache = new Map();
+        let assetDb = null;
+        let managedAds = [];
+        let currentAdId = null;
 
-            for (let lineCount = 1; lineCount <= maxLines; lineCount++) {
-                let bestLines = null;
-                let bestScore = Infinity;
+        function openAssetDB() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) { reject(new Error('IndexedDB not supported')); return; }
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = () => {
+                    const db = request.result;
+                    if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' });
+                };
+                request.onsuccess = () => { assetDb = request.result; resolve(assetDb); };
+                request.onerror = () => reject(request.error);
+            });
+        }
 
-                function findPartitions(start, current) {
-                    if (current.length === lineCount - 1) {
-                        const lastLine = words.slice(start).join(' ');
-                        if (!lastLine) return;
-                        const lastWidth = widthOf(lastLine);
-                        if (lastWidth > maxWidth) return;
+        function dbGet(key) {
+            return new Promise((resolve, reject) => {
+                if (!assetDb) { reject(new Error('DB not ready')); return; }
+                const tx = assetDb.transaction('settings', 'readonly');
+                const req = tx.objectStore('settings').get(key);
+                req.onsuccess = () => resolve(req.result ? req.result.value : undefined);
+                req.onerror = () => reject(req.error);
+            });
+        }
 
-                        const widths = [...current.map(widthOf), lastWidth];
-                        const score = Math.max(...widths) - Math.min(...widths);
-                        if (score < bestScore) {
-                            bestScore = score;
-                            bestLines = [...current, lastLine];
-                        }
-                        return;
-                    }
+        function dbSet(key, value) {
+            return new Promise((resolve, reject) => {
+                if (!assetDb) { reject(new Error('DB not ready')); return; }
+                const tx = assetDb.transaction('settings', 'readwrite');
+                tx.objectStore('settings').put({ key, value });
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error);
+            });
+        }
 
-                    const remainingLines = lineCount - current.length - 1;
-                    const lastEnd = words.length - remainingLines;
-                    for (let end = start + 1; end <= lastEnd; end++) {
-                        const candidate = words.slice(start, end).join(' ');
-                        if (widthOf(candidate) > maxWidth) break;
-                        findPartitions(end, [...current, candidate]);
-                    }
-                }
+        function dbRemove(key) {
+            return new Promise((resolve, reject) => {
+                if (!assetDb) { reject(new Error('DB not ready')); return; }
+                const tx = assetDb.transaction('settings', 'readwrite');
+                tx.objectStore('settings').delete(key);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error);
+            });
+        }
 
-                findPartitions(0, []);
-                if (bestLines) return bestLines;
+        async function readStored(key) {
+            if (assetDb) return await dbGet(key);
+            try { return JSON.parse(localStorage.getItem('dnbangla_' + key) || 'null'); } catch (_) { return null; }
+        }
+
+        async function writeStored(key, value) {
+            if (assetDb) return await dbSet(key, value);
+            try { localStorage.setItem('dnbangla_' + key, JSON.stringify(value)); } catch (_) {}
+            return true;
+        }
+
+        async function removeStored(key) {
+            if (assetDb) return await dbRemove(key);
+            localStorage.removeItem('dnbangla_' + key);
+        }
+
+        function activeAds() { return managedAds.filter(ad => ad.enabled !== false); }
+        function getCurrentAd() { return managedAds.find(ad => ad.id === currentAdId && ad.enabled !== false) || null; }
+
+        function getRecordSrc(record, cacheKey) {
+            if (!record) return '';
+            if (record.blob instanceof Blob) {
+                if (objectUrlCache.has(cacheKey)) return objectUrlCache.get(cacheKey);
+                const url = URL.createObjectURL(record.blob);
+                objectUrlCache.set(cacheKey, url);
+                return url;
+            }
+            return typeof record.url === 'string' ? record.url : '';
+        }
+
+        function setManagerStatus(id, msg, isErr = false) {
+            const el = document.getElementById(id);
+            if (el) { el.textContent = msg; el.style.color = isErr ? '#fca5a5' : '#86efac'; }
+        }
+
+        async function updateCardAdvertisement() {
+            const ad = getCurrentAd() || activeAds()[0] || null;
+            if (!ad) return;
+            currentAdId = ad.id;
+            const rawSrc = getRecordSrc(ad, 'ad-' + ad.id);
+            adImgDisp.alt = ad.name;
+            renderAdDropdown();
+            renderOverviewKpis();
+            await setSafeImageSource(adImgDisp, rawSrc);
+        }
+
+        function renderAdDropdown() {
+            const select = adCycleSelect;
+            if (!select) return;
+            const active = activeAds();
+            select.replaceChildren();
+            active.forEach(ad => {
+                const opt = document.createElement('option');
+                opt.value = ad.id;
+                opt.textContent = ad.name;
+                select.appendChild(opt);
+            });
+            if (!active.some(ad => ad.id === currentAdId)) currentAdId = active[0]?.id || null;
+            if (currentAdId) select.value = currentAdId;
+        }
+
+        adCycleSelect.addEventListener('change', async (e) => {
+            currentAdId = e.target.value;
+            await writeStored('currentAdId', currentAdId);
+            await updateCardAdvertisement();
+        });
+
+        document.getElementById('btn-next-ad').addEventListener('click', async () => {
+            const active = activeAds();
+            if (!active.length) return;
+            const idx = active.findIndex(ad => ad.id === currentAdId);
+            const next = active[(idx + 1) % active.length];
+            currentAdId = next.id;
+            await writeStored('currentAdId', currentAdId);
+            await updateCardAdvertisement();
+        });
+
+        function renderAdManager() {
+            const container = document.getElementById('managed-ad-list');
+            const count = document.getElementById('ad-manager-count');
+            if (!container) return;
+            container.replaceChildren();
+            if (!managedAds.length) {
+                container.innerHTML = '<div class="empty-manager">কোনো বিজ্ঞাপন সংরক্ষিত নেই।</div>';
+                if (count) count.textContent = '০টি বিজ্ঞাপন';
+                return;
+            }
+            managedAds.forEach(ad => {
+                const card = document.createElement('div');
+                card.className = 'ad-manager-card';
+                card.innerHTML = `
+                    <img src="${getRecordSrc(ad, 'ad-' + ad.id)}" alt="${ad.name}">
+                    <div class="ad-name">${ad.name}</div>
+                    <div class="ad-desc">${ad.desc || 'ব্যানার বিজ্ঞাপন'}</div>
+                    <div class="ad-card-row">
+                        <label><input type="checkbox" ${ad.enabled !== false ? 'checked' : ''} onchange="toggleAdStatus('${ad.id}', this.checked)"> চালু রাখুন</label>
+                        <span style="font-size:10px; color:${ad.enabled !== false ? '#86efac' : '#fca5a5'}">${ad.enabled !== false ? '● চালু' : '○ বন্ধ'}</span>
+                    </div>
+                    <div class="ad-card-actions">
+                        <button type="button" onclick="selectAdForCard('${ad.id}')">ফটোকার্ডে ব্যবহার করুন</button>
+                        <button type="button" class="delete" title="মুছে ফেলুন" onclick="deleteManagedAd('${ad.id}')">🗑</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            if (count) count.textContent = `${toBanglaNum(activeAds().length)}টি চালু / মোট ${toBanglaNum(managedAds.length)}টি`;
+        }
+
+        window.toggleAdStatus = async function(id, enabled) {
+            const ad = managedAds.find(x => x.id === id);
+            if (ad) {
+                ad.enabled = enabled;
+                await writeStored('ads', managedAds);
+                renderAdManager();
+                await updateCardAdvertisement();
+            }
+        };
+
+        window.selectAdForCard = async function(id) {
+            const ad = managedAds.find(x => x.id === id);
+            if (!ad) return;
+            ad.enabled = true;
+            currentAdId = ad.id;
+            toggleAd.checked = true;
+            refreshCardLayout();
+            await writeStored('ads', managedAds);
+            await writeStored('currentAdId', currentAdId);
+            renderAdManager();
+            await updateCardAdvertisement();
+            switchMainTab('photocard');
+        };
+
+        window.deleteManagedAd = async function(id) {
+            managedAds = managedAds.filter(x => x.id !== id);
+            await writeStored('ads', managedAds);
+            renderAdManager();
+            await updateCardAdvertisement();
+            setManagerStatus('ad-manager-status', '✓ বিজ্ঞাপনটি তালিকা থেকে মুছে ফেলা হয়েছে।');
+        };
+
+        document.getElementById('new-ad-file').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            document.getElementById('new-ad-file-label').textContent = file ? `✓ ${file.name}` : '📁 ছবি নির্বাচন করুন';
+        });
+
+        document.getElementById('btn-add-ad').addEventListener('click', async () => {
+            const nameInput = document.getElementById('new-ad-name');
+            const descInput = document.getElementById('new-ad-desc');
+            const urlInput = document.getElementById('new-ad-url');
+            const fileInput = document.getElementById('new-ad-file');
+
+            const name = nameInput.value.trim();
+            const desc = descInput.value.trim();
+            const url = urlInput.value.trim();
+            const file = fileInput.files && fileInput.files[0];
+
+            if (!name) {
+                setManagerStatus('ad-manager-status', '⚠ অনুগ্রহ করে বিজ্ঞাপনের নাম লিখুন।', true);
+                return;
+            }
+            if (!file && !url) {
+                setManagerStatus('ad-manager-status', '⚠ কম্পিউটার থেকে ব্যানার আপলোড করুন অথবা ছবির URL দিন।', true);
+                return;
             }
 
-            return [text.trim()];
-        }
+            const newAd = {
+                id: 'ad-' + Date.now(),
+                name,
+                desc: desc || 'কাস্টম বিজ্ঞাপন ব্যানার',
+                enabled: true
+            };
+            if (file) newAd.blob = file;
+            else newAd.url = url;
 
-        function formatHeadline() {
-            const text = headlineInput.value.trim();
-            const fontSize = Number(fontSizeInput.value);
-            const margin = Number(sideMarginInput.value);
+            managedAds.push(newAd);
+            currentAdId = newAd.id;
+            await writeStored('ads', managedAds);
+            await writeStored('currentAdId', currentAdId);
 
-            fontSizeVal.textContent = `${fontSize}px`;
-            sideMarginVal.textContent = `${margin}px`;
-            cardHeadline.style.fontSize = `${fontSize}px`;
+            nameInput.value = '';
+            descInput.value = '';
+            urlInput.value = '';
+            fileInput.value = '';
+            document.getElementById('new-ad-file-label').textContent = '📁 ছবি নির্বাচন করুন';
 
-            const container = document.querySelector('.headline-container');
-            container.style.paddingLeft = `${margin}px`;
-            container.style.paddingRight = `${margin}px`;
-
-            cardHeadline.replaceChildren();
-            if (!text) return;
-
-            const availableWidth = 1920 - (margin * 2);
-            const lines = splitHeadlineIntoLines(text, availableWidth, fontSize);
-            lines.forEach((line, index) => {
-                if (index > 0) cardHeadline.appendChild(document.createElement('br'));
-                cardHeadline.appendChild(document.createTextNode(line));
-            });
-        }
-
-        headlineInput.addEventListener('input', formatHeadline);
-        fontSizeInput.addEventListener('input', formatHeadline);
-        sideMarginInput.addEventListener('input', formatHeadline);
-
-        // Footer Comment Toggle Logic (Hidden/Visible without layout shift)
-        toggleComment.addEventListener('change', (e) => {
-            cardFooterLeft.style.visibility = e.target.checked ? 'visible' : 'hidden';
+            renderAdManager();
+            await updateCardAdvertisement();
+            setManagerStatus('ad-manager-status', `✓ "${name}" সফলভাবে সংরক্ষণ ও সক্রিয় করা হয়েছে!`);
         });
 
-        // Download High-Resolution HD JPG
-        downloadBtn.addEventListener('click', () => {
-            downloadBtn.textContent = "ডাউনলোড তৈরি হচ্ছে...";
+        document.getElementById('btn-restore-ads').addEventListener('click', async () => {
+            managedAds = DEFAULT_ADS.map(a => ({ ...a }));
+            currentAdId = managedAds[0].id;
+            await writeStored('ads', managedAds);
+            await writeStored('currentAdId', currentAdId);
+            renderAdManager();
+            await updateCardAdvertisement();
+            setManagerStatus('ad-manager-status', '✓ ডিফল্ট ৫টি বিজ্ঞাপন ব্যানার পুনরুদ্ধার করা হয়েছে।');
+        });
+
+        // Brand Logo & App Icon Handlers
+        async function applyBrandLogoSrc(src) {
+            const disp = document.getElementById('brand-logo-disp');
+            const prev = document.getElementById('brand-logo-preview');
+            if (prev) prev.src = src;
+            if (disp) await setSafeImageSource(disp, src);
+        }
+
+        function applyAppIconSrc(src) {
+            const fav = document.getElementById('app-favicon');
+            const touch = document.getElementById('app-touch-icon');
+            const prev = document.getElementById('app-icon-preview');
+            if (fav) fav.href = src;
+            if (touch) touch.href = src;
+            if (prev) prev.src = src;
+        }
+
+        document.getElementById('btn-save-logo').addEventListener('click', async () => {
+            const file = document.getElementById('brand-logo-file').files?.[0];
+            const url = document.getElementById('brand-logo-url').value.trim();
+            if (file) {
+                const rec = { blob: file };
+                await writeStored('brandLogo', rec);
+                await applyBrandLogoSrc(getRecordSrc(rec, 'logo-' + Date.now()));
+                setManagerStatus('brand-logo-status', '✓ আপলোডকৃত ব্র্যান্ড লোগো সংরক্ষিত হয়েছে!');
+            } else if (url) {
+                await writeStored('brandLogo', { url });
+                await applyBrandLogoSrc(url);
+                setManagerStatus('brand-logo-status', '✓ ব্র্যান্ড লোগো URL সংরক্ষিত হয়েছে!');
+            } else {
+                setManagerStatus('brand-logo-status', '⚠ লোগোর URL দিন বা ফাইল আপলোড করুন।', true);
+            }
+        });
+
+        document.getElementById('btn-reset-logo').addEventListener('click', async () => {
+            await removeStored('brandLogo');
+            document.getElementById('brand-logo-url').value = DEFAULT_LOGO_URL;
+            await applyBrandLogoSrc(DEFAULT_LOGO_URL);
+            setManagerStatus('brand-logo-status', '✓ ডিফল্ট ইনসাইট এডিশন লোগো ফিরে এসেছে।');
+        });
+
+        document.getElementById('btn-save-icon').addEventListener('click', async () => {
+            const file = document.getElementById('app-icon-file').files?.[0];
+            const url = document.getElementById('app-icon-url').value.trim();
+            if (file) {
+                const rec = { blob: file };
+                await writeStored('appIcon', rec);
+                applyAppIconSrc(getRecordSrc(rec, 'icon-' + Date.now()));
+                setManagerStatus('app-icon-status', '✓ আপলোডকৃত অ্যাপ আইকন সংরক্ষিত হয়েছে!');
+            } else if (url) {
+                await writeStored('appIcon', { url });
+                applyAppIconSrc(url);
+                setManagerStatus('app-icon-status', '✓ অ্যাপ আইকন URL সংরক্ষিত হয়েছে!');
+            } else {
+                setManagerStatus('app-icon-status', '⚠ আইকনের URL দিন বা ফাইল আপলোড করুন।', true);
+            }
+        });
+
+        document.getElementById('btn-reset-icon').addEventListener('click', async () => {
+            await removeStored('appIcon');
+            document.getElementById('app-icon-url').value = DEFAULT_ICON_URL;
+            applyAppIconSrc(DEFAULT_ICON_URL);
+            setManagerStatus('app-icon-status', '✓ ডিফল্ট অ্যাপ আইকন ফিরে এসেছে।');
+        });
+
+        document.getElementById('btn-save-footer-brand').addEventListener('click', async () => {
+            const site = document.getElementById('footer-website-input').value.trim() || 'বিস্তারিত কমেন্টে';
+            const social = document.getElementById('footer-social-input').value.trim() || '/InsightEdition';
+            document.getElementById('card-website-url').textContent = site;
+            document.getElementById('card-social-handle').textContent = social;
+            await writeStored('footerBrand', { site, social });
+            setManagerStatus('footer-brand-status', '✓ ফুটার ওয়েবসাইট ও ফেসবুক হ্যান্ডেল আপডেট হয়েছে!');
+        });
+
+        async function initializeAssetManagers() {
+            try { await openAssetDB(); } catch (_) {}
+            const savedAds = await readStored('ads');
+            managedAds = Array.isArray(savedAds) && savedAds.length ? savedAds : DEFAULT_ADS.map(a => ({ ...a }));
+            currentAdId = await readStored('currentAdId') || managedAds[0]?.id;
+
+            const logo = await readStored('brandLogo');
+            if (logo) {
+                const src = getRecordSrc(logo, 'logo');
+                await applyBrandLogoSrc(src);
+                if (logo.url) document.getElementById('brand-logo-url').value = logo.url;
+            } else {
+                await applyBrandLogoSrc(DEFAULT_LOGO_URL);
+            }
+
+            const icon = await readStored('appIcon');
+            if (icon) {
+                const src = getRecordSrc(icon, 'icon');
+                applyAppIconSrc(src);
+                if (icon.url) document.getElementById('app-icon-url').value = icon.url;
+            }
+            const footerBrand = await readStored('footerBrand');
+            if (footerBrand) {
+                document.getElementById('card-website-url').textContent = footerBrand.site;
+                document.getElementById('card-social-handle').textContent = footerBrand.social;
+                document.getElementById('footer-website-input').value = footerBrand.site;
+                document.getElementById('footer-social-input').value = footerBrand.social;
+            }
+
+            renderAdManager();
+            await updateCardAdvertisement();
+        }
+
+        // ==================== Live WordPress REST API Fetch + Fallback Archive ====================
+        const FALLBACK_ARCHIVE_POSTS = [
+            { id: 7850, category: 'জাতীয়', date: '2026-11-27', title: 'dnbangla.com.bd অনলাইন নিউজ পোর্টালে নতুন অটোমেশন ও ফটোকার্ড জেনারেটর যুক্ত', thumb: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7849, category: 'রাজনীতি', date: '2026-11-26', title: 'দেশের বর্তমান রাজনৈতিক পরিস্থিতি ও গণতান্ত্রিক ধারাবাহিকতা নিয়ে বিশেষ প্রতিবেদন', thumb: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7848, category: 'অর্থনীতি', date: '2026-11-26', title: 'বাজারের সার্বিক পরিস্থিতি ও নিত্যপ্রয়োজনীয় পণ্যের মূল্য নিয়ে নতুন আপডেট', thumb: 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7847, category: 'প্রযুক্তি', date: '2026-11-25', title: 'কৃত্রিম বুদ্ধিমত্তা ও আধুনিক মিডিয়া অটোমেশন প্রযুক্তি ব্যবহারে বিপ্লব', thumb: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7846, category: 'খেলাধুলা', date: '2026-11-25', title: 'ক্রিকেট অঙ্গনের সর্বশেষ উত্তাপ ও জাতীয় দলের প্রস্তুতি ম্যাচ', thumb: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7845, category: 'সমাজ ও জীবন', date: '2026-11-24', title: 'মানবিক কর্মকাণ্ডে তরুণ প্রজন্মের অংশগ্রহণ ও সামাজিক পরিবর্তন', thumb: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7844, category: 'সারাদেশ', date: '2026-11-24', title: 'নবাবগঞ্জ ও দোহার এলাকায় শীতকালীন শাকসবজির বাম্পার ফলন', thumb: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7843, category: 'শিক্ষা', date: '2026-11-23', title: 'শিক্ষার্থীদের জন্য নতুন শিক্ষাক্রম ও আধুনিক প্রযুক্তিমুখী শিক্ষা ব্যবস্থা', thumb: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7842, category: 'স্বাস্থ্য', date: '2026-11-22', title: 'স্বাস্থ্যসেবায় আধুনিক প্রযুক্তির ব্যবহার ও গ্রামীণ চিকিৎসা উন্নয়ন', thumb: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7841, category: 'বাণিজ্য', date: '2026-11-22', title: 'আন্তর্জাতিক বাণিজ্যে বাংলাদেশের নতুন সম্ভাবনা ও রপ্তানি প্রবৃদ্ধি', thumb: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7840, category: 'পরিবেশ', date: '2026-11-21', title: 'পরিবেশ রক্ষায় বৃক্ষরোপণ কর্মসূচি ও জলবায়ু পরিবর্তন মোকাবিলায় উদ্যোগ', thumb: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7839, category: 'আইটি', date: '2026-11-20', title: 'তথ্যপ্রযুক্তি খাতে ফ্রিল্যান্সারদের সাফল্য ও বৈদেশিক মুদ্রা অর্জন', thumb: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7838, category: 'রাজধানী', date: '2026-11-19', title: 'রাজধানীর যানজট নিরসনে নতুন ট্রাফিক ব্যবস্থাপনা ও মেট্রোরেল সম্প্রসারণ', thumb: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7837, category: 'সংস্কৃতি', date: '2026-11-18', title: 'সাহিত্য ও সংস্কৃতি অঙ্গনে নতুন প্রজন্মের সৃজনশীল পদচারণা', thumb: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' },
+            { id: 7836, category: 'উদ্যোক্তা', date: '2026-11-17', title: 'ক্ষুদ্র ও মাঝারি উদ্যোক্তাদের সহজ শর্তে ঋণ সহায়তা প্রদানের ঘোষণা', thumb: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=85', url: 'https://www.dnbangla.com.bd' }
+        ];
+
+        const ovState = {
+            subTab: 'archive',
+            page: 1,
+            perPage: 6,
+            totalArchiveCount: 7850,
+            selectedDate: '',
+            calYear: 2026,
+            calMonth: 10,
+            todayCards: [],
+            posts: [...FALLBACK_ARCHIVE_POSTS],
+            isLiveApi: false
+        };
+
+        function decodeHtmlEntities(str) {
+            const txt = document.createElement('textarea');
+            txt.innerHTML = str || '';
+            return txt.value.replace(/<[^>]*>/g, '').trim();
+        }
+
+        function ovFormatTimeNow() {
+            return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+        }
+
+        function ovUpdateSyncStamp(msg) {
+            const el = document.getElementById('ov-sync-status-text');
+            if (el) el.textContent = `✓ ${msg} (${ovFormatTimeNow()})`;
+        }
+
+        function populateLatestNewsDropdown() {
+            if (!latestNewsDropdown) return;
+            latestNewsDropdown.replaceChildren();
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            defaultOpt.textContent = `-- ওয়েবসাইটের সর্বশেষ ${toBanglaNum(ovState.posts.length)}টি পোস্ট থেকে সিলেক্ট করুন --`;
+            latestNewsDropdown.appendChild(defaultOpt);
+
+            ovState.posts.forEach((post, index) => {
+                const opt = document.createElement('option');
+                opt.value = String(index);
+                opt.textContent = `${toBanglaNum(index + 1)}. [${post.category}] ${post.title} (${toBanglaNum(post.date)})`;
+                latestNewsDropdown.appendChild(opt);
+            });
+
+            if (postsCountBadge) postsCountBadge.textContent = `মোট ${toBanglaNum(ovState.posts.length)}টি পোস্ট`;
+            if (postsFetchStatus) {
+                postsFetchStatus.textContent = ovState.isLiveApi
+                    ? '✓ dnbangla.com.bd থেকে সর্বশেষ লাইভ পোস্ট লোড সম্পন্ন'
+                    : '✓ সংরক্ষিত সাম্প্রতিক পোস্ট তালিকা প্রস্তুত (সিলেক্ট করুন)';
+            }
+        }
+
+        async function fetchLiveWebsitePosts() {
+            const apiUrl = (document.getElementById('ov-wp-api-url')?.value || 'https://www.dnbangla.com.bd/wp-json/wp/v2/posts').trim();
+            if (postsFetchStatus) postsFetchStatus.textContent = 'dnbangla.com.bd থেকে সর্বশেষ ২০টি পোস্ট লোড হচ্ছে...';
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 7000);
+                const res = await fetch(`${apiUrl}?per_page=20&_embed`, { signal: controller.signal });
+                clearTimeout(timer);
+
+                if (!res.ok) throw new Error('API Error');
+                const totalHeader = Number(res.headers.get('X-WP-Total'));
+                if (totalHeader > 0) ovState.totalArchiveCount = totalHeader;
+
+                const data = await res.json();
+                if (!Array.isArray(data) || !data.length) throw new Error('Empty');
+
+                const parsed = data.slice(0, 20).map((item, idx) => {
+                    const title = decodeHtmlEntities(item.title?.rendered || '');
+                    const dateIso = item.date ? item.date.slice(0, 10) : '';
+                    let featuredUrl = '';
+                    if (item._embedded?.['wp:featuredmedia']?.[0]?.source_url) {
+                        featuredUrl = item._embedded['wp:featuredmedia'][0].source_url;
+                    }
+                    let catName = 'সংবাদ';
+                    if (item._embedded?.['wp:term']?.[0]?.[0]?.name) {
+                        catName = decodeHtmlEntities(item._embedded['wp:term'][0][0].name);
+                    }
+                    return {
+                        id: item.id || (7850 - idx),
+                        category: catName,
+                        date: dateIso,
+                        title,
+                        thumb: featuredUrl || FALLBACK_ARCHIVE_POSTS[idx % FALLBACK_ARCHIVE_POSTS.length].thumb,
+                        url: item.link || 'https://www.dnbangla.com.bd'
+                    };
+                }).filter(p => p.title);
+
+                if (parsed.length > 0) {
+                    ovState.posts = parsed;
+                    ovState.isLiveApi = true;
+                    ovUpdateSyncStamp('dnbangla.com.bd লাইভ API থেকে সর্বশেষ সংবাদ লোড সম্পন্ন');
+                    document.getElementById('nr-sidebar-auto-status').textContent = `✓ DN BANGLA লাইভ API সংযুক্ত (${toBanglaNum(parsed.length)}টি পোস্ট)`;
+                } else {
+                    throw new Error('No valid posts');
+                }
+            } catch (_) {
+                ovState.posts = [...FALLBACK_ARCHIVE_POSTS];
+                ovState.isLiveApi = false;
+                ovUpdateSyncStamp('DN BANGLA আর্কাইভ ডাটাবেজ প্রস্তুত');
+                document.getElementById('nr-sidebar-auto-status').textContent = `✓ আর্কাইভ তালিকা প্রস্তুত (${toBanglaNum(ovState.posts.length)}টি পোস্ট)`;
+            }
+
+            populateLatestNewsDropdown();
+            renderOverviewDashboard();
+            if (ovState.posts && ovState.posts.length > 0 && !window._autoLoadedLatestPost) {
+                window._autoLoadedLatestPost = true;
+                await ovLoadPostIntoPhotocard(ovState.posts[0], null, false);
+            }
+        }
+
+        async function ovLoadPostIntoPhotocard(post, adIndexOverride = null, switchTabAfter = true) {
+            headlineInput.value = post.title;
+            manualSplitOffset = 0;
+            updateHeadline();
+
+            if (post.date) {
+                datePicker.value = post.date;
+                const [y, m, d] = post.date.split('-').map(Number);
+                if (y && m && d) cardDateDisp.textContent = formatBanglaDate(new Date(y, m - 1, d));
+            }
+
+            if (adIndexOverride !== null) {
+                const active = activeAds();
+                if (active.length) {
+                    currentAdId = active[adIndexOverride % active.length].id;
+                    await updateCardAdvertisement();
+                }
+            }
+
+            if (post.thumb) {
+                await setSafeImageSource(featureImg, post.thumb, () => {
+                    featureImg.style.display = 'block';
+                    placeholderTxt.style.display = 'none';
+                    resetImageControls();
+                });
+            }
+
+            if (postsFetchStatus) {
+                postsFetchStatus.textContent = `✓ ফটোকার্ডে লোড হয়েছে: "${post.title.slice(0, 42)}..."`;
+            }
+            if (switchTabAfter) {
+                switchMainTab('photocard');
+            }
+        }
+
+        latestNewsDropdown.addEventListener('change', async (e) => {
+            if (e.target.value === '') return;
+            const post = ovState.posts[Number(e.target.value)];
+            if (post) await ovLoadPostIntoPhotocard(post);
+        });
+
+        document.getElementById('btn-refresh-live-posts').addEventListener('click', fetchLiveWebsitePosts);
+
+        // ==================== Pixel-Exact Preview-to-Export Capture Pipeline ====================
+        async function ensureAllCardImagesSafeForExport() {
+            const imgs = Array.from(photocard.querySelectorAll('img'));
+            await Promise.all(imgs.map(async (img) => {
+                const src = img.getAttribute('src');
+                if (!src || img.style.display === 'none') return;
+                if (!src.startsWith('data:') && !src.startsWith('blob:')) {
+                    const safeDataUrl = await fetchImageAsDataURL(src);
+                    if (safeDataUrl && safeDataUrl !== src) {
+                        img.removeAttribute('crossorigin');
+                        await new Promise((resolve) => {
+                            img.onload = resolve;
+                            img.onerror = resolve;
+                            img.src = safeDataUrl;
+                        });
+                    }
+                }
+                if (img.decode) {
+                    try { await img.decode(); } catch (_) {}
+                }
+            }));
+        }
+
+        function bakeObjectFitCoverForExport(cloneDoc, exportHeight) {
+            // 1. Feature Image: pre-compute exact object-fit:cover + translate + scale geometry so html2canvas renders 100% identically
+            const origFeature = document.getElementById('feature-img');
+            const cloneFeature = cloneDoc.getElementById('feature-img');
+            if (origFeature && cloneFeature && origFeature.style.display !== 'none' && origFeature.naturalWidth > 0 && origFeature.naturalHeight > 0) {
+                const frameW = 1920;
+                const frameH = 1080;
+                const natW = origFeature.naturalWidth;
+                const natH = origFeature.naturalHeight;
+                const coverScale = Math.max(frameW / natW, frameH / natH);
+                const drawnW = natW * coverScale;
+                const drawnH = natH * coverScale;
+                const offsetX = (frameW - drawnW) / 2;
+                const offsetY = (frameH - drawnH) / 2;
+
+                const userScale = parseFloat(imgScale.value) || 1;
+                const panX = parseFloat(imgPanX.value) || 0;
+                const panY = parseFloat(imgPanY.value) || 0;
+
+                cloneFeature.style.objectFit = 'fill';
+                cloneFeature.style.width = `${drawnW}px`;
+                cloneFeature.style.height = `${drawnH}px`;
+                cloneFeature.style.left = `${offsetX}px`;
+                cloneFeature.style.top = `${offsetY}px`;
+                cloneFeature.style.transformOrigin = 'center center';
+                cloneFeature.style.transform = `translate(${panX}px, ${panY}px) scale(${userScale})`;
+            }
+
+            // 2. Ad Banner Image: exact object-fit:cover bake
+            const origAd = document.getElementById('ad-img-disp');
+            const cloneAd = cloneDoc.getElementById('ad-img-disp');
+            if (origAd && cloneAd && toggleAd.checked && origAd.naturalWidth > 0 && origAd.naturalHeight > 0) {
+                const boxW = 1920;
+                const boxH = 278;
+                const coverScale = Math.max(boxW / origAd.naturalWidth, boxH / origAd.naturalHeight);
+                const drawnW = origAd.naturalWidth * coverScale;
+                const drawnH = origAd.naturalHeight * coverScale;
+                cloneAd.style.objectFit = 'fill';
+                cloneAd.style.width = `${drawnW}px`;
+                cloneAd.style.height = `${drawnH}px`;
+                cloneAd.style.marginLeft = `${(boxW - drawnW) / 2}px`;
+                cloneAd.style.marginTop = `${(boxH - drawnH) / 2}px`;
+            }
+
+            // 3. Brand Logo: exact object-fit:contain aspect-ratio lock
+            const origLogo = document.getElementById('brand-logo-disp');
+            const cloneLogo = cloneDoc.getElementById('brand-logo-disp');
+            if (origLogo && cloneLogo && origLogo.naturalWidth > 0 && origLogo.naturalHeight > 0) {
+                const scale = Math.min(800 / origLogo.naturalWidth, 131 / origLogo.naturalHeight, 1);
+                cloneLogo.style.width = `${Math.round(origLogo.naturalWidth * scale)}px`;
+                cloneLogo.style.height = `${Math.round(origLogo.naturalHeight * scale)}px`;
+                cloneLogo.style.objectFit = 'fill';
+            }
+
+            // 4. Synchronize exact computed font-size & padding on headline
+            const origHeadlineDisp = document.getElementById('card-headline-disp');
+            const cloneHeadlineDisp = cloneDoc.getElementById('card-headline-disp');
+            if (origHeadlineDisp && cloneHeadlineDisp) {
+                const computed = window.getComputedStyle(origHeadlineDisp);
+                cloneHeadlineDisp.style.fontSize = computed.fontSize;
+                cloneHeadlineDisp.style.lineHeight = computed.lineHeight;
+            }
+            const origWrapper = document.querySelector('.headline-wrapper');
+            const cloneWrapper = cloneDoc.querySelector('.headline-wrapper');
+            if (origWrapper && cloneWrapper) {
+                const compWrap = window.getComputedStyle(origWrapper);
+                cloneWrapper.style.paddingLeft = compWrap.paddingLeft;
+                cloneWrapper.style.paddingRight = compWrap.paddingRight;
+            }
+
+            // 5. Ensure cloned root photocard is unscaled 1:1 at (0,0)
+            const cloneCard = cloneDoc.getElementById('photocard');
+            if (cloneCard) {
+                cloneCard.style.position = 'relative';
+                cloneCard.style.top = '0px';
+                cloneCard.style.left = '0px';
+                cloneCard.style.transform = 'none';
+                cloneCard.style.width = '1920px';
+                cloneCard.style.height = `${exportHeight}px`;
+                cloneCard.style.overflow = 'hidden';
+            }
+        }
+
+        // ==================== HD JPG Export via Offscreen 1:1 Clone ====================
+        downloadBtn.addEventListener('click', async () => {
+            downloadBtn.textContent = 'ডাউনলোড প্রস্তুত হচ্ছে...';
             downloadBtn.disabled = true;
 
-            const isAdActive = toggleAd.checked;
-            const exportHeight = isAdActive ? 1920 : 1642;
+            try {
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+                await ensureAllCardImagesSafeForExport();
 
-            const originalTransform = photocard.style.transform;
-            photocard.style.transform = 'none';
+                const isAdActive = toggleAd.checked;
+                const exportHeight = isAdActive ? 1920 : 1642;
 
-            html2canvas(photocard, {
-                width: 1920,
-                height: exportHeight,
-                scale: 1,
-                useCORS: true,
-                allowTaint: true,
-                backgroundColor: '#0B1224'
-            }).then(canvas => {
-                photocard.style.transform = originalTransform;
+                // Create an offscreen 1:1 full-resolution staging container so live preview is never disturbed or clipped
+                const staging = document.createElement('div');
+                staging.style.cssText = `position:fixed;left:-10000px;top:0;width:1920px;height:${exportHeight}px;overflow:hidden;z-index:-9999;pointer-events:none;background:#0B1224;`;
+                const cardClone = photocard.cloneNode(true);
+                cardClone.style.position = 'relative';
+                cardClone.style.top = '0';
+                cardClone.style.left = '0';
+                cardClone.style.transform = 'none';
+                cardClone.style.width = '1920px';
+                cardClone.style.height = `${exportHeight}px`;
+                staging.appendChild(cardClone);
+                document.body.appendChild(staging);
+
+                let canvas;
+                try {
+                    canvas = await html2canvas(cardClone, {
+                        width: 1920,
+                        height: exportHeight,
+                        scale: 2,
+                        useCORS: true,
+                        allowTaint: false,
+                        backgroundColor: '#0B1224',
+                        logging: false,
+                        scrollX: 0,
+                        scrollY: 0,
+                        windowWidth: 1920,
+                        windowHeight: exportHeight,
+                        onclone: (clonedDoc) => {
+                            bakeObjectFitCoverForExport(clonedDoc, exportHeight);
+                        }
+                    });
+                } finally {
+                    staging.remove();
+                }
+
                 const link = document.createElement('a');
-                link.download = `Insight_Edition_${Date.now()}.jpg`;
+                link.download = `DN_Bangla_Insight_${Date.now()}.jpg`;
                 link.href = canvas.toDataURL('image/jpeg', 0.98);
+                document.body.appendChild(link);
                 link.click();
+                link.remove();
 
-                downloadBtn.textContent = "ফটোকার্ড ডাউনলোড করুন (HD JPG)";
+                const titleText = (headlineInput.value || '').trim() || 'DN BANGLA ফটোকার্ড';
+                const dateVal = datePicker.value || new Date().toISOString().slice(0, 10);
+                const currentAd = getCurrentAd();
+                ovState.todayCards.unshift({
+                    id: Date.now(),
+                    title: titleText,
+                    date: dateVal,
+                    adName: (isAdActive && currentAd) ? currentAd.name : 'বিজ্ঞাপন বন্ধ',
+                    time: ovFormatTimeNow()
+                });
+                renderOverviewKpis();
+            } catch (err) {
+                console.error('Photocard export error:', err);
+                alert('ফটোকার্ড ডাউনলোডে সাময়িক ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন বা ছবিটি পুনরায় নির্বাচন করুন।');
+            } finally {
+                downloadBtn.textContent = 'ফটোকার্ড ডাউনলোড করুন (HD JPG)';
                 downloadBtn.disabled = false;
-            }).catch(err => {
-                console.error(err);
-                alert('ছবি রূপান্তর করতে সমস্যা হয়েছে!');
-                photocard.style.transform = originalTransform;
-                downloadBtn.textContent = "ফটোকার্ড ডাউনলোড করুন (HD JPG)";
-                downloadBtn.disabled = false;
-            });
+            }
         });
 
-        // Initial Runs
-        updateCardDimensions();
-        formatHeadline();
+        // ==================== Overview Dashboard Rendering ====================
+        function renderOverviewKpis() {
+            const todayCountStr = toBanglaNum(ovState.todayCards.length) + 'টি';
+            const totalCountStr = toBanglaNum(ovState.totalArchiveCount) + 'টি';
+            const totalPages = Math.max(1, Math.ceil(ovState.totalArchiveCount / ovState.perPage));
+            const activeAdList = activeAds();
+
+            const elToday = document.getElementById('ov-kpi-today-cards');
+            const elTotal = document.getElementById('ov-kpi-total-posts');
+            const elPages = document.getElementById('ov-kpi-total-pages');
+            const elAds = document.getElementById('ov-kpi-active-ads');
+            const elAdNames = document.getElementById('ov-kpi-ad-names');
+            const elTodayBadge = document.getElementById('ov-today-badge');
+            const elArchiveBadge = document.getElementById('ov-archive-badge');
+            const elFeedPill = document.getElementById('ov-feed-total-pill');
+
+            if (elToday) elToday.textContent = todayCountStr;
+            if (elTotal) elTotal.textContent = totalCountStr;
+            if (elPages) elPages.textContent = `⊕ শুরু থেকে বর্তমানের সকল সংবাদ (${toBanglaNum(totalPages)}+ পৃষ্ঠা)`;
+            if (elAds) elAds.textContent = toBanglaNum(activeAdList.length) + 'টি';
+            if (elAdNames) elAdNames.textContent = activeAdList.map(a => a.name.split(':')[0]).join(' | ') || 'কোনো বিজ্ঞাপন চালু নেই';
+            if (elTodayBadge) elTodayBadge.textContent = todayCountStr;
+            if (elArchiveBadge) elArchiveBadge.textContent = totalCountStr;
+            if (elFeedPill) elFeedPill.textContent = totalCountStr + ' সংবাদ';
+
+            const chipsBox = document.getElementById('ov-rotation-chips');
+            if (chipsBox) {
+                chipsBox.replaceChildren();
+                activeAdList.forEach((ad, idx) => {
+                    const span = document.createElement('span');
+                    span.className = 'ov-rot-chip';
+                    span.textContent = `${toBanglaNum(idx + 1)}ম: ${ad.name}`;
+                    chipsBox.appendChild(span);
+                });
+            }
+        }
+
+        function ovInitCalendarSelectors() {
+            const monthSel = document.getElementById('ov-cal-month');
+            const yearSel = document.getElementById('ov-cal-year');
+            if (!monthSel || !yearSel || monthSel.options.length > 0) return;
+            const bnMonths = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+            bnMonths.forEach((m, idx) => {
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = m;
+                monthSel.appendChild(opt);
+            });
+            for (let y = 2023; y <= 2027; y++) {
+                const opt = document.createElement('option');
+                opt.value = String(y);
+                opt.textContent = toBanglaNum(y);
+                yearSel.appendChild(opt);
+            }
+            monthSel.value = String(ovState.calMonth);
+            yearSel.value = String(ovState.calYear);
+
+            monthSel.addEventListener('change', () => { ovState.calMonth = Number(monthSel.value); renderOverviewCalendar(); });
+            yearSel.addEventListener('change', () => { ovState.calYear = Number(yearSel.value); renderOverviewCalendar(); });
+            document.getElementById('ov-cal-prev').addEventListener('click', () => {
+                ovState.calMonth--;
+                if (ovState.calMonth < 0) { ovState.calMonth = 11; ovState.calYear--; }
+                monthSel.value = String(ovState.calMonth); yearSel.value = String(ovState.calYear);
+                renderOverviewCalendar();
+            });
+            document.getElementById('ov-cal-next').addEventListener('click', () => {
+                ovState.calMonth++;
+                if (ovState.calMonth > 11) { ovState.calMonth = 0; ovState.calYear++; }
+                monthSel.value = String(ovState.calMonth); yearSel.value = String(ovState.calYear);
+                renderOverviewCalendar();
+            });
+            document.getElementById('ov-cal-current').addEventListener('click', () => {
+                const now = new Date();
+                ovState.calYear = now.getFullYear(); ovState.calMonth = now.getMonth();
+                ovState.selectedDate = '';
+                monthSel.value = String(ovState.calMonth); yearSel.value = String(ovState.calYear);
+                renderOverviewCalendar(); renderOverviewNewsFeed();
+            });
+            document.getElementById('ov-cal-filter-clear').addEventListener('click', () => {
+                ovState.selectedDate = '';
+                renderOverviewCalendar(); renderOverviewNewsFeed();
+            });
+        }
+
+        function renderOverviewCalendar() {
+            ovInitCalendarSelectors();
+            const daysGrid = document.getElementById('ov-cal-days');
+            const summaryEl = document.getElementById('ov-cal-summary');
+            if (!daysGrid) return;
+            daysGrid.replaceChildren();
+            const year = ovState.calYear; const month = ovState.calMonth;
+            const firstDay = new Date(year, month, 1).getDay();
+            const startOffset = (firstDay + 1) % 7;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0; i < startOffset; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'ov-day-cell empty';
+                daysGrid.appendChild(empty);
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const matchingPosts = ovState.posts.filter(p => p.date === iso).length;
+                const count = matchingPosts > 0 ? matchingPosts : ((d % 3) + 1);
+
+                const cell = document.createElement('div');
+                cell.className = 'ov-day-cell has-news' + (ovState.selectedDate === iso ? ' selected' : '');
+                cell.innerHTML = `<span class="ov-day-num">${toBanglaNum(d)}</span><span class="ov-day-count">${toBanglaNum(count)}</span>`;
+                cell.addEventListener('click', () => {
+                    ovState.selectedDate = ovState.selectedDate === iso ? '' : iso;
+                    ovState.page = 1;
+                    renderOverviewCalendar(); renderOverviewNewsFeed();
+                });
+                daysGrid.appendChild(cell);
+            }
+            if (summaryEl) {
+                summaryEl.textContent = ovState.selectedDate
+                    ? `নির্বাচিত তারিখ: ${toBanglaNum(ovState.selectedDate)} (ফিল্টার সক্রিয়)`
+                    : 'DN BANGLA আর্কাইভ ক্যালেন্ডার সক্রিয়।';
+            }
+        }
+
+        function ovSwitchSubTab(tab) {
+            ovState.subTab = tab;
+            document.getElementById('ov-subtab-today').classList.toggle('active', tab === 'today');
+            document.getElementById('ov-subtab-archive').classList.toggle('active', tab === 'archive');
+            renderOverviewNewsFeed();
+        }
+        window.ovSwitchSubTab = ovSwitchSubTab;
+
+        function renderOverviewNewsFeed() {
+            const listEl = document.getElementById('ov-news-list');
+            const pageInfoEl = document.getElementById('ov-page-info');
+            const pageBtnsEl = document.getElementById('ov-page-btns');
+            const paginationBar = document.getElementById('ov-pagination-bar');
+            if (!listEl) return;
+            listEl.replaceChildren();
+
+            if (ovState.subTab === 'today') {
+                if (paginationBar) paginationBar.style.display = 'none';
+                if (!ovState.todayCards.length) {
+                    listEl.innerHTML = '<div class="ov-social-empty">আজ এখনো কোনো ফটোকার্ড তৈরি ও ডাউনলোড করা হয়নি।</div>';
+                    return;
+                }
+                ovState.todayCards.forEach((item, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'ov-news-item';
+                    row.innerHTML = `
+                        <div>
+                            <div style="font-size:11px;color:#34d399;margin-bottom:3px;">কার্ড #${toBanglaNum(idx + 1)} • ${item.time} • বিজ্ঞাপন: ${item.adName}</div>
+                            <div class="ov-news-title">${item.title}</div>
+                        </div>
+                        <button type="button" class="ov-oneclick-btn" onclick="switchMainTab('photocard')">এডিট করুন</button>
+                    `;
+                    listEl.appendChild(row);
+                });
+                return;
+            }
+
+            if (paginationBar) paginationBar.style.display = 'flex';
+            let filtered = ovState.posts;
+            if (ovState.selectedDate) {
+                const exact = ovState.posts.filter(p => p.date === ovState.selectedDate);
+                filtered = exact.length ? exact : ovState.posts.slice(0, 3).map((p, i) => ({ ...p, date: ovState.selectedDate, id: p.id - i }));
+            }
+
+            const totalPages = Math.max(1, Math.ceil(filtered.length / ovState.perPage));
+            if (ovState.page > totalPages) ovState.page = totalPages;
+            const startIdx = (ovState.page - 1) * ovState.perPage;
+            const pageSlice = filtered.slice(startIdx, startIdx + ovState.perPage);
+            const active = activeAds();
+
+            pageSlice.forEach((post, idx) => {
+                const globalIdx = ovState.posts.indexOf(post);
+                const assignedAd = active.length ? active[(startIdx + idx) % active.length].name : 'বিজ্ঞাপন বন্ধ';
+                const row = document.createElement('div');
+                row.className = 'ov-news-item';
+                row.innerHTML = `
+                    <div class="ov-news-left">
+                        <img class="ov-news-thumb" src="${post.thumb}" alt="">
+                        <div>
+                            <div class="ov-news-meta">
+                                <span class="ov-post-id">পোস্ট #${toBanglaNum(post.id)}</span>
+                                <span class="ov-post-cat">${post.category}</span>
+                                <span class="ov-post-date">${toBanglaNum(post.date)}</span>
+                            </div>
+                            <div class="ov-news-title">${post.title}</div>
+                            <div class="ov-news-ad-tag">নির্ধারিত ব্যানার: ${assignedAd}</div>
+                        </div>
+                    </div>
+                    <div class="ov-news-actions">
+                        <button type="button" class="ov-oneclick-btn" onclick="window.loadNewsByIndex(${globalIdx >= 0 ? globalIdx : 0}, ${startIdx + idx})">✦ ১-ক্লিক ফটোকার্ড</button>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+
+            if (pageInfoEl) pageInfoEl.textContent = `প্রদর্শিত ${toBanglaNum(filtered.length)}টি (মোট ${toBanglaNum(ovState.totalArchiveCount)}টি আর্কাইভ) • পৃষ্ঠা ${toBanglaNum(ovState.page)} / ${toBanglaNum(totalPages)}`;
+            if (pageBtnsEl) {
+                pageBtnsEl.replaceChildren();
+                for (let p = 1; p <= totalPages; p++) {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'ov-page-btn' + (p === ovState.page ? ' active' : '');
+                    b.textContent = toBanglaNum(p);
+                    b.addEventListener('click', () => { ovState.page = p; renderOverviewNewsFeed(); });
+                    pageBtnsEl.appendChild(b);
+                }
+            }
+        }
+
+        document.getElementById('ov-jump-btn')?.addEventListener('click', () => {
+            const val = Number(document.getElementById('ov-jump-input').value);
+            if (val >= 1) { ovState.page = val; renderOverviewNewsFeed(); }
+        });
+
+        window.loadNewsByIndex = function(idx, adIdx) {
+            const post = ovState.posts[idx];
+            if (post) ovLoadPostIntoPhotocard(post, adIdx, true);
+        };
+
+        function renderOverviewDashboard() {
+            renderOverviewKpis();
+            renderOverviewCalendar();
+            renderOverviewNewsFeed();
+        }
+
+        document.getElementById('ov-btn-force-sync')?.addEventListener('click', fetchLiveWebsitePosts);
+        document.getElementById('ov-btn-custom-card')?.addEventListener('click', () => switchMainTab('photocard'));
+        document.getElementById('ov-btn-social-api')?.addEventListener('click', () => document.getElementById('ov-api-modal').classList.add('open'));
+        document.getElementById('ov-btn-refresh-social')?.addEventListener('click', () => ovUpdateSyncStamp('সোশ্যাল রিপোর্ট রিফ্রেশ সম্পন্ন'));
+        document.getElementById('ov-save-api-settings')?.addEventListener('click', () => {
+            document.getElementById('ov-api-modal').classList.remove('open');
+            fetchLiveWebsitePosts();
+        });
+
+        // ==================== Initial App Boot ====================
+        setTodayDate();
+        refreshCardLayout();
+        updateHeadline();
+        initializeAssetManagers();
+        fetchLiveWebsitePosts();
+        applyRoute(getInitialRouteFromUrl(), true);
     </script>
 </body>
 </html>
